@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bachat Bol</title>
+  <meta name="description" content="Voice-first bookkeeping for self-help group meetings" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Bachat Bol <span class="hi">बचत बोल</span></h1>
+      <p id="group-line" class="sub"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Speech recognition language">
+      <button data-lang="hi-IN" class="on">हिंदी</button>
+      <button data-lang="en-IN">Hinglish</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cash" aria-label="Cash box">
+      <div><span class="k">पिछला नकद <em>Opening</em></span><span id="c-open" class="v"></span></div>
+      <div><span class="k">आया <em>In</em></span><span id="c-in" class="v plus"></span></div>
+      <div><span class="k">गया <em>Out</em></span><span id="c-out" class="v minus"></span></div>
+      <div class="exp"><span class="k">बॉक्स में होना चाहिए <em>Expected</em></span><span id="c-exp" class="v"></span></div>
+    </section>
+
+    <section class="talk">
+      <div id="log" class="log" aria-live="polite"></div>
+      <div class="controls">
+        <p id="status" class="status">माइक दबाइए और बोलिए · Tap the mic and speak</p>
+        <button id="mic" class="mic" aria-label="Start speaking">
+          <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+        </button>
+        <p id="interim" class="interim"></p>
+        <form id="typed" class="typed">
+          <input id="typed-input" type="text" placeholder="या यहाँ लिखिए · or type here" autocomplete="off" />
+          <button type="submit">भेजें</button>
+        </form>
+        <label class="auto"><input type="checkbox" id="autolisten" checked /> बोलने के बाद फिर से सुनें · keep listening</label>
+      </div>
+      <details class="try" open>
+        <summary>बोलकर देखिए · Try saying (tap to send)</summary>
+        <div id="chips" class="chips"></div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>सदस्य <em>Members</em></h2>
+      <div id="members" class="members"></div>
+    </section>
+
+    <section class="card">
+      <h2>आज की एंट्री <em>Today's entries</em></h2>
+      <ol id="entries" class="entries"></ol>
+      <p id="no-entries" class="muted">अभी कोई एंट्री नहीं · No entries yet</p>
+    </section>
+
+    <section id="outputs" class="outputs" hidden>
+      <div class="card">
+        <h2>पासबुक <em>Passbook lines</em></h2>
+        <p class="muted">▶ दबाकर सदस्य को उनका हिसाब सुनाइए · Play each member her balance</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>सदस्य</th><th>बचत</th><th>किस्त</th><th>ब्याज</th><th>जुर्माना</th><th>नया लोन</th><th>कुल बचत</th><th>बाकी लोन</th></tr></thead>
+            <tbody id="passbook"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row"><h2>कार्यवाही <em>Minutes</em></h2><span><button id="copy-min">Copy</button> <button id="print">Print</button></span></div>
+        <pre id="minutes"></pre>
+      </div>
+      <button id="next" class="primary">अगली बैठक शुरू करें · Start next meeting</button>
+    </section>
+
+    <footer class="foot">
+      <span id="engine" class="engine"></span>
+      <button id="reset" class="link">डेमो रीसेट · Reset demo</button>
+    </footer>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

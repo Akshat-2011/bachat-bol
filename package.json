@@ -1,0 +1,17 @@
+{
+  "name": "bachat-bol",
+  "version": "1.0.0",
+  "description": "Voice-first bookkeeping for self-help group meetings",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/parse.test.mjs test/ledger.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}

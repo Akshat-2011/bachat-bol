@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Bachat Bol · Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;800&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --bg: #f7f3ec; --ink: #23201c; --muted: #5e574e; --line: #e3dacb;
+    --accent: #b4531f; --accent-deep: #8f3c13; --accent-soft: #f4dfcf; --plus: #2f7d4f; --minus: #b3361e; --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #ddd; }
+  body { font-family: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif; color: var(--ink); }
+  .slide {
+    width: 1280px; height: 720px; background: var(--bg); position: relative; overflow: hidden;
+    padding: 52px 80px 64px; page-break-after: always; break-after: page; display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .slide { margin: 24px auto; box-shadow: 0 4px 24px rgb(0 0 0 / .12); } }
+  .kicker { font-size: 18px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font-size: 64px; line-height: 1.05; margin: 0; font-weight: 800; }
+  h2 { font-size: 44px; line-height: 1.12; margin: 0 0 22px; font-weight: 800; max-width: 1050px; }
+  p, li { font-size: 24px; line-height: 1.45; }
+  .muted { color: var(--muted); }
+  .hi { font-weight: 600; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 28px; display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; }
+  .card h3 { margin: 0 0 6px; font-size: 24px; }
+  .card p { margin: 0; font-size: 19px; line-height: 1.4; color: var(--muted); }
+  ul.clean { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  ul.clean li { padding-left: 34px; position: relative; margin: 0; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: 13px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+
+  /* title */
+  .title { background: var(--accent-deep); color: #fff; justify-content: center; }
+  .title h1 { font-size: 96px; }
+  .title .dev { font-size: 56px; font-weight: 600; margin-top: 4px; }
+  .title .tag { font-size: 34px; margin-top: 28px; max-width: 900px; line-height: 1.3; }
+  .title .meta { margin-top: 48px; font-size: 20px; }
+  .title .foot { color: #fff; }
+
+  /* numbers */
+  .big { font-size: 92px; font-weight: 800; line-height: 1; color: var(--accent); }
+  .big-label { font-size: 26px; margin-top: 6px; }
+
+  /* flow */
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 18px; position: relative; }
+  .step .n { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 20px; margin-bottom: 12px; }
+  .step h3 { font-size: 22px; margin: 0 0 6px; line-height: 1.2; }
+  .step p { font-size: 17px; margin: 0; color: var(--muted); line-height: 1.4; }
+  .step .say { margin-top: 10px; font-size: 17px; background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; color: var(--ink); }
+
+  /* transcript */
+  .chat { display: grid; gap: 7px; }
+  .b { max-width: 820px; padding: 7px 14px; border-radius: 12px; font-size: 19px; line-height: 1.3; }
+  .b small { display: block; font-size: 14px; color: var(--muted); }
+  .b.u { justify-self: end; background: var(--accent-soft); }
+  .b.a { justify-self: start; background: var(--card); border: 1px solid var(--line); }
+  .b.alert { border-color: var(--minus); }
+  .b.ok { border-color: var(--plus); }
+
+  /* architecture */
+  .pipe { display: flex; align-items: stretch; gap: 0; margin: 6px 0 24px; }
+  .node { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; font-size: 20px; text-align: center; flex: 1; }
+  .node b { display: block; font-size: 22px; }
+  .node.code { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .arrow { align-self: center; padding: 0 8px; font-size: 28px; color: var(--muted); }
+
+  /* timeline */
+  .tl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .tl .card { padding: 22px; }
+  .tl .when { font-size: 16px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+  .tl h3 { font-size: 23px; margin: 6px 0 8px; }
+  .tl p { font-size: 17px; }
+  .measure { margin-top: 26px; font-size: 21px; }
+  .measure b { color: var(--accent); }
+
+  table.dep { border-collapse: collapse; width: 100%; font-size: 19px; }
+  table.dep td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.dep td:first-child { font-weight: 600; width: 34%; }
+  table.dep td:last-child { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <h1>Bachat Bol</h1>
+  <div class="dev">बचत बोल</div>
+  <div class="tag">The savings-group meeting that keeps its own books, by voice.</div>
+  <div class="meta">Theme: Livelihoods and small business · Scaler × Wispr hackathon</div>
+  <div class="foot"><span>github.com/Akshat-2011/bachat-bol</span><span>Live demo: akshat-2011.github.io/bachat-bol</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">The problem</p>
+  <h2>Every rupee is said out loud. Then one person writes it down, and almost nobody can check it.</h2>
+  <div class="grid2">
+    <ul class="clean">
+      <li>In a self-help group (SHG), women pool savings and lend to each other at a weekly or monthly meeting.</li>
+      <li>One literate bookkeeper copies every deposit, repayment and loan into several registers by hand.</li>
+      <li>Most members can't read those registers, so mistakes go unchecked.</li>
+    </ul>
+    <ul class="clean">
+      <li>Errors come out later, as disputes between members, which hurts the trust the group runs on.</li>
+      <li>They also come out at the bank: SHG loans are approved and disbursed based on the group's financial statements.</li>
+      <li>Bookkeeping is widely described as a weak part of how SHGs function.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Bachat Bol</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">Who it's for</p>
+  <h2>A huge, meeting-based, mostly spoken system.</h2>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <div class="big">10.13 cr</div>
+      <div class="big-label">SHG members</div>
+      <div class="big" style="margin-top:26px">94.40 lakh</div>
+      <div class="big-label">self-help groups</div>
+      <p class="muted" style="font-size:16px;margin-top:18px">As of 12 Nov 2026 (DAY-NRLM figures from our research; to be re-verified before launch).</p>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card"><h3>The bookkeeper</h3><p>The one literate member who keeps the books. During the meeting her hands are full of cash, passbooks and registers.</p></div>
+      <div class="card"><h3>The members</h3><p>Many can't read the register. Today they have to trust it. With Bachat Bol they hear their own entry and can say if it's wrong.</p></div>
+      <div class="card"><h3>The meeting</h3><p>A shared space, a cash box, passbooks, and every amount announced aloud.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Bachat Bol</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">The product</p>
+  <h2>She runs the meeting the way she already does. The app keeps the books.</h2>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><h3>Start</h3><p>Says the meeting is starting. The app loads the group and last meeting's cash.</p><div class="say">"मीटिंग शुरू"</div></div>
+    <div class="step"><div class="n">2</div><h3>Speak entries</h3><p>Savings, repayments, interest, fines, new loans, absences, "everyone else paid 100".</p><div class="say">"गीता ने 100 बचत, 500 किस्त और 50 ब्याज दिया"</div></div>
+    <div class="step"><div class="n">3</div><h3>Hear it back</h3><p>Every entry is read aloud. Anyone can object; the fix is logged.</p><div class="say">"नहीं, ब्याज 40 था"</div></div>
+    <div class="step"><div class="n">4</div><h3>Count the cash</h3><p>The app says what the books expect and names the entries to recheck.</p><div class="say">"बॉक्स में 1,890 हैं"</div></div>
+    <div class="step"><div class="n">5</div><h3>Close</h3><p>Passbook lines, each woman's balance as a voice note, and the minutes.</p><div class="say">"मीटिंग खत्म"</div></div>
+  </div>
+  <p class="muted" style="margin-top:28px;font-size:21px">Paper stays the official record. Bachat Bol is a spoken second check that everyone in the room can follow.</p>
+  <div class="foot"><span>Bachat Bol</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">The moment that matters</p>
+  <h2 style="margin-bottom:18px">The cash doesn't match, and the app knows where to look.</h2>
+  <div class="chat">
+    <div class="b u">पुष्पा 100 बचत और 1000 किस्त<small>Pushpa: 100 saving and 1,000 repayment</small></div>
+    <div class="b a">पुष्पा, बचत 100 रुपये। पुष्पा, किस्त 1,000 रुपये। बाकी लोन 2,000 रुपये।<small>Read back, with her remaining loan</small></div>
+    <div class="b u">बॉक्स में 1,890 हैं<small>There's 1,890 in the box</small></div>
+    <div class="b a alert">किताब के हिसाब से 2,790 होने चाहिए। 900 रुपये कम हैं। दोबारा जाँचिए: पुष्पा, किस्त 1,000 रुपये, कहीं 100 रुपये तो नहीं?<small>Books expect 2,790. 900 short. Was Pushpa's 1,000 actually 100?</small></div>
+    <div class="b u">नहीं, पुष्पा की किस्त 100 थी<small>No, Pushpa's repayment was 100 (correction logged in the minutes)</small></div>
+    <div class="b a ok">हिसाब मिल गया।<small>The books balance.</small></div>
+  </div>
+  <div class="foot"><span>Bachat Bol · from the working prototype</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">Why voice comes first</p>
+  <h2>Voice isn't a feature here. The meeting is already spoken.</h2>
+  <div class="grid2" style="row-gap:22px">
+    <div class="card"><h3>Nothing changes for the women</h3><p>Amounts are already announced aloud. We listen to what is said instead of asking anyone to fill in a form.</p></div>
+    <div class="card"><h3>Her hands are busy</h3><p>Counting notes and stamping passbooks. Typing into a phone mid-meeting doesn't happen.</p></div>
+    <div class="card"><h3>The read-back is the trust mechanism</h3><p>Members who can't read a screen hear their own entry and can object on the spot.</p></div>
+    <div class="card"><h3>Money is spoken in words</h3><p>"ढाई हज़ार", "दो सौ पचास", "100-100". Awkward to type, natural to say.</p></div>
+  </div>
+  <div class="foot"><span>Bachat Bol</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">How it works</p>
+  <h2>The AI hears. The code counts.</h2>
+  <div class="pipe">
+    <div class="node"><b>Speech</b>browser speech recognition (Hindi)</div><div class="arrow">→</div>
+    <div class="node"><b>Understanding</b>built-in Hindi/Hinglish rules, or Claude if available</div><div class="arrow">→</div>
+    <div class="node"><b>Actions</b>"Geeta · repayment · 500"</div><div class="arrow">→</div>
+    <div class="node code"><b>Ledger</b>all arithmetic in plain, tested code</div><div class="arrow">→</div>
+    <div class="node"><b>Read-back</b>spoken Hindi</div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>No model adds up money</h3><p>Balances, expected cash and the "recheck these" hints are deterministic and covered by tests.</p></div>
+    <div class="card"><h3>Works with no keys</h3><p>Runs fully in the browser on the built-in rules, so it can work without a server. Claude only helps with messy speech.</p></div>
+    <div class="card"><h3>Catches the usual mistakes</h3><p>Slipped zeros, duplicates, repayment above the loan, unrecorded savings, a loan bigger than the cash.</p></div>
+  </div>
+  <div class="foot"><span>Bachat Bol</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">What it depends on</p>
+  <h2>What has to be true for this to work.</h2>
+  <table class="dep">
+    <tr><td>Speech recognition in a real meeting</td><td>Hindi numbers and names heard correctly over room noise. Today: browser recognition with read-back and a typing fallback. Next: an Indian-language speech model.</td></tr>
+    <tr><td>A phone with the bookkeeper</td><td>An Android phone at the meeting. To verify in the field. The app must work offline.</td></tr>
+    <tr><td>The group's starting books</td><td>Member list and opening balances entered once from the paper register.</td></tr>
+    <tr><td>Federation and trainer buy-in</td><td>Cluster federations and community resource persons who train bookkeepers decide what gets used.</td></tr>
+    <tr><td>Paper stays official</td><td>Banks and federations accept the register today. We add a spoken check; we don't replace the register.</td></tr>
+    <tr><td>Fit with existing systems</td><td>Export that matches government SHG bookkeeping systems. To explore with partners.</td></tr>
+  </table>
+  <div class="foot"><span>Bachat Bol</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">Launch plan</p>
+  <h2>Start in real meetings, small, and measure.</h2>
+  <div class="tl">
+    <div class="card"><div class="when">Now</div><h3>Working prototype</h3><p>Web app in Hindi, one demo group, the full meeting flow, open source, runs with no keys.</p></div>
+    <div class="card"><div class="when">Months 1–2</div><h3>Sit in on real meetings</h3><p>5–10 SHGs through one NGO or cluster federation. Run alongside the paper register.</p></div>
+    <div class="card"><div class="when">Months 3–4</div><h3>Built for the field</h3><p>Offline Android app, an Indian-language speech model, 2–3 more languages, roster set-up from the register.</p></div>
+    <div class="card"><div class="when">Months 5–6</div><h3>Block-level pilot</h3><p>~100 groups with their trainers. Export for bank linkage. Paid by the NGO or livelihood mission per group; free for members.</p></div>
+  </div>
+  <p class="measure">What we'll measure: <b>errors caught by the read-back</b> · <b>cash mismatches explained</b> · <b>meeting time</b> · <b>members who can say their own balance afterwards</b></p>
+  <div class="foot"><span>Bachat Bol</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">Honest limits</p>
+  <h2>What we know isn't solved yet.</h2>
+  <div class="grid2">
+    <ul class="clean">
+      <li>Several voices at once in a noisy room. The bookkeeper is the main speaker, and every entry is read back.</li>
+      <li>Similar names (Geeta and Seeta). Names are matched against the group's own list, and the read-back says the name.</li>
+    </ul>
+    <ul class="clean">
+      <li>The prototype is one group on one device with no accounts.</li>
+      <li>Hindi voice quality depends on the phone's installed voices.</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-top:36px;background:var(--accent-deep);color:#fff;border:0">
+    <h3 style="font-size:30px">Try it: akshat-2011.github.io/bachat-bol</h3>
+    <p style="color:#fff">Code: github.com/Akshat-2011/bachat-bol · Say "मीटिंग शुरू" or tap the example phrases.</p>
+  </div>
+  <div class="foot"><span>Bachat Bol</span><span>10</span></div>
+</section>
+
+</body>
+</html>
