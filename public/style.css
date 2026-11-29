@@ -66,7 +66,8 @@ main > * { min-width: 0; }
 @media (min-width: 1000px) {
   main {
     grid-template-columns: minmax(380px, 460px) minmax(0, 1fr);
-    grid-template-areas: "cash pb" "talk pb" "outputs outputs" "foot foot";
+    /* the passbook owns the right column; it is sticky, so nothing else may sit below it there */
+    grid-template-areas: "cash pb" "talk pb" "outputs pb" "foot pb";
     align-items: start; column-gap: 32px;
   }
   .cash { grid-area: cash; } .talk { grid-area: talk; } .outputs { grid-area: outputs; } .foot { grid-area: foot; }
@@ -120,6 +121,9 @@ main > * { min-width: 0; }
 }
 .mic.listening::after { animation-delay: 0.8s; }
 .mic.busy { opacity: 0.55; cursor: wait; }
+.mic:disabled { background: var(--indigo-3); color: var(--cotton-2); box-shadow: none; cursor: not-allowed; }
+.typed input:disabled, .typed button:disabled { opacity: 0.5; cursor: not-allowed; }
+.typed button:disabled:hover { background: var(--cotton); }
 @keyframes ripple { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
 .mic-side { min-width: 0; }
 .status { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; }
@@ -148,7 +152,8 @@ main > * { min-width: 0; }
 .turn + .turn { margin-top: 4px; }
 /* the newest turn is what the room is listening to: what was said, then the read-back as a card */
 .log > .turn:first-child .msg.user { color: var(--cotton); }
-.log > .turn:first-child .msg.app {
+/* only a read-back of something said gets the marigold card; greetings and notes stay plain */
+.log > .turn:first-child .msg.user + .msg.app {
   margin-bottom: 6px; padding: 16px 18px; border: 2px solid var(--marigold); border-radius: var(--r);
   font-size: 22px; line-height: 1.4; font-weight: 600; color: var(--cotton);
   animation: card-in 0.5s var(--ease);

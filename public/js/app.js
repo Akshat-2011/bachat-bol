@@ -121,7 +121,7 @@ const WAIT_FIRST_MS = 8000;
 const WAIT_PAUSE_MS = 3000;
 
 function startListening() {
-  if (busy || listening) return;
+  if (busy || listening || st.meeting.closed) return;
   if (!SR) { status("Voice input needs Chrome or Edge. Type the entry below instead."); return; }
   stopSpeaking();
   const r = (rec = new SR());
@@ -249,7 +249,8 @@ async function handle(text) {
   status("Reading back…");
   speak(say, () => {
     status(st.meeting.closed ? "Meeting closed" : idleText());
-    if (!st.meeting.closed && $("autolisten").checked && !SELFTEST) startListening();
+    if (st.meeting.closed) showMinutes();
+    else if ($("autolisten").checked && !SELFTEST) startListening();
   });
 }
 
@@ -337,6 +338,15 @@ function render() {
 
   $("outputs").hidden = !mt.closed;
   if (mt.closed) renderOutputs();
+  // a closed meeting takes no more entries: the mic and the typed field rest until "Start next meeting"
+  $("mic").disabled = $("typed-input").disabled = $("typed").querySelector("button").disabled = mt.closed;
+  $("mic").setAttribute("aria-label", mt.closed ? "Meeting closed" : `Start speaking in ${LANG_UI[lang].name}`);
+  $("pb-sub").textContent = mt.closed ? "Meeting closed. Tap the play button beside a name to hear her balance." : "Each member's line for today";
+}
+// after the closing read-back, bring the minutes into view (the last thing the room should see)
+function showMinutes() {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("outputs").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
 }
 
 // ---------- live passbook ----------
@@ -439,7 +449,7 @@ function setLang(next, announce) {
   $("typed-input").placeholder = ui.placeholder;
   $("typed-input").lang = ui.inputLang;
   $("interim").lang = ui.inputLang;
-  $("mic").setAttribute("aria-label", `Start speaking in ${ui.name}`);
+  $("mic").setAttribute("aria-label", st?.meeting.closed ? "Meeting closed" : `Start speaking in ${ui.name}`);
   renderChips();
   if (!announce) return;
   rec?.cancel(); // a session already running keeps its old language; start fresh in the new one

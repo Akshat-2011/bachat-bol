@@ -226,7 +226,7 @@ Natural-dye inks on cloth: indigo, undyed cotton, madder red, haldi marigold and
 ### Named Rules
 **The Two Cloths Rule.** Voice lives on indigo, money lives on cotton. A new panel picks one; it never introduces a third surface colour or a white card.
 
-**The Live Dye Rule.** Marigold as a border or fill means "this is the entry being heard now." Only the newest read-back card, the touched passbook row and the listening mic carry it as a surface or frame. Everywhere else marigold stays at accent scale (rings, carets, numerals, a 2px hover border).
+**The Live Dye Rule.** Marigold as a border or fill means "this is the entry being heard now." Only the newest read-back card (and only when it answers something said, never a greeting or note), the passbook rows that read-back changed (one entry, so usually one row; "everyone else paid 100" washes every row it wrote) and the listening mic carry it as a surface or frame. Everywhere else marigold stays at accent scale (rings, carets, numerals, a 2px hover border).
 
 **The Direction Rule.** Money in is leaf, money out and money owed is madder, on either cloth, using the variant tuned for that cloth. A loan balance is a positive amount in madder, never a negative number.
 
@@ -287,9 +287,10 @@ Big and tactile; the one control the bookkeeper always looks for.
 - **Rest:** madder fill, cotton glyph, mic lift shadow. Hover deepens slightly; press scales to 0.95.
 - **Listening:** marigold fill, ink glyph, two marigold 3px rings rippling outward (1.6s, staggered 0.8s). Reduced motion replaces the ripples with a 4px marigold outline.
 - **Busy:** 55% opacity with a wait cursor.
+- **Closed:** after "मीटिंग खत्म" the mic rests in raised indigo with a cotton-2 glyph and no lift, and the typed field and Send dim to 50%, until "Start next meeting". The closing read-back then scrolls the minutes into view.
 
 ### Read-back card (signature)
-- **Style:** the newest turn's read-back on indigo, framed by a 2px marigold border, 10px radius, 16px by 18px padding, read-back type in cotton.
+- **Style:** the newest turn's read-back of something said (not the greeting or a note) on indigo, framed by a 2px marigold border, 10px radius, 16px by 18px padding, read-back type in cotton.
 - **Entry:** fades in from 6px above over 0.5s. Earlier turns drop the frame and recede to cotton-2 body text; the line above each read-back carries an uppercase "Said:" prefix.
 - **Notes:** language-switch notes sit between turns as a marigold uppercase label flanked by raised-indigo rules.
 
