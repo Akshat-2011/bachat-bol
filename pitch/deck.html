@@ -139,6 +139,22 @@
   <div class="foot"><span>Bachat Bol</span><span>3</span></div>
 </section>
 
+<!-- market -->
+<section class="slide">
+  <p class="kicker">Addressable market</p>
+  <h2>Every SHG meeting needs its books checked.</h2>
+  <div class="grid3">
+    <div class="card"><div class="big" style="font-size:64px">94.40 lakh</div><h3 style="margin-top:10px">Total market</h3><p>Self-help groups in India, with 10.13 crore members. Each meets weekly or monthly with a cash box and paper registers.</p></div>
+    <div class="card"><div class="big" style="font-size:64px">₹1,133 cr</div><h3 style="margin-top:10px">Yearly value at full reach</h3><p>94.40 lakh groups × ₹100 a month. ₹100 per group per month is our working price, to be tested in the pilot.</p></div>
+    <div class="card"><div class="big" style="font-size:64px">100</div><h3 style="margin-top:10px">Groups in the first 6 months</h3><p>One block, Hindi-speaking, through one NGO or cluster federation. About ₹1.2 lakh a year at the working price.</p></div>
+  </div>
+  <ul class="clean" style="margin-top:28px">
+    <li><b>Who pays:</b> NGOs, cluster federations and State Rural Livelihood Missions, who already pay to train bookkeepers and audit SHG books. Members never pay.</li>
+    <li><b>How it grows:</b> federation by federation, then by language (Hindi first, then 2–3 more), since the meeting format is the same across states.</li>
+  </ul>
+  <div class="foot"><span>Bachat Bol</span><span>4</span></div>
+</section>
+
 <!-- 4 -->
 <section class="slide">
   <p class="kicker">The product</p>
@@ -151,7 +167,7 @@
     <div class="step"><div class="n">5</div><h3>Close</h3><p>Passbook lines, each woman's balance as a voice note, and the minutes.</p><div class="say">"मीटिंग खत्म"</div></div>
   </div>
   <p class="muted" style="margin-top:28px;font-size:21px">Paper stays the official record. Bachat Bol is a spoken second check that everyone in the room can follow.</p>
-  <div class="foot"><span>Bachat Bol</span><span>4</span></div>
+  <div class="foot"><span>Bachat Bol</span><span>5</span></div>
 </section>
 
 <!-- 5 -->
@@ -166,7 +182,7 @@
     <div class="b u">अनीता ने बचत नहीं दी<small>Anita didn't pay her saving (removal logged in the minutes)</small></div>
     <div class="b a ok">हिसाब मिल गया।<small>The books balance.</small></div>
   </div>
-  <div class="foot"><span>Bachat Bol · from the working prototype</span><span>5</span></div>
+  <div class="foot"><span>Bachat Bol · from the working prototype</span><span>6</span></div>
 </section>
 
 <!-- 6 -->
@@ -179,7 +195,7 @@
     <div class="card"><h3>The read-back is the trust mechanism</h3><p>Members who can't read a screen hear their own entry and can object on the spot.</p></div>
     <div class="card"><h3>Money is spoken in words</h3><p>"ढाई हज़ार", "दो सौ पचास", "100-100". Awkward to type, natural to say.</p></div>
   </div>
-  <div class="foot"><span>Bachat Bol</span><span>6</span></div>
+  <div class="foot"><span>Bachat Bol</span><span>7</span></div>
 </section>
 
 <!-- 7 -->
@@ -198,7 +214,20 @@
     <div class="card"><h3>Works with no keys</h3><p>Runs fully in the browser on the built-in rules, so it can work without a server. Claude only helps with messy speech.</p></div>
     <div class="card"><h3>Catches the usual mistakes</h3><p>Slipped zeros, duplicates, repayment above the loan, unrecorded savings, a loan bigger than the cash.</p></div>
   </div>
-  <div class="foot"><span>Bachat Bol</span><span>7</span></div>
+  <div class="foot"><span>Bachat Bol</span><span>8</span></div>
+</section>
+
+<!-- third-party -->
+<section class="slide">
+  <p class="kicker">Third-party dependencies</p>
+  <h2>Every outside service: its cost, and what if it fails.</h2>
+  <table class="dep" style="font-size:16.5px">
+    <tr><td>Speech recognition<br><span class="muted" style="font-weight:400">browser Web Speech API (Google)</span></td><td><b>Free today.</b> Needs internet and Google Chrome; Google can change or limit it. <b>If it fails:</b> the typing box and phrase buttons run the same flow. <b>Next:</b> an Indian-language speech model (e.g. Bhashini, AI4Bharat) that can run offline.</td></tr>
+    <tr><td>Spoken read-back<br><span class="muted" style="font-weight:400">the phone's own Hindi voices</span></td><td><b>Free, on the device.</b> Quality depends on the phone; some have no Hindi voice. <b>If it fails:</b> the read-back still shows on screen. <b>Next:</b> bundle a Hindi voice.</td></tr>
+    <tr><td>Claude API (Anthropic)<br><span class="muted" style="font-weight:400">optional, for messy speech</span></td><td><b>Off by default; no key needed.</b> Claude Opus 5.5: $4 / $20 per million input / output tokens, roughly $1–2 per meeting (our estimate). Claude Haiku 5.5 ($0.10 / $0.50): a few cents. <b>If it fails</b> (outage, rate limit, price change): the built-in rules take over. It never does arithmetic.</td></tr>
+    <tr><td>Hosting and code<br><span class="muted" style="font-weight:400">GitHub Pages or Docker; Node.js</span></td><td><b>Free</b> for the static app; pilot hosting is a small fixed cost. The meeting is stored on the phone, so there is no database. The only runtime package is the open-source Anthropic SDK, loaded only in Claude mode.</td></tr>
+  </table>
+  <div class="foot"><span>Bachat Bol</span><span>9</span></div>
 </section>
 
 <!-- 8 -->
@@ -213,7 +242,7 @@
     <tr><td>Paper stays official</td><td>Banks and federations accept the register today. We add a spoken check; we don't replace the register.</td></tr>
     <tr><td>Fit with existing systems</td><td>Export that matches government SHG bookkeeping systems. To explore with partners.</td></tr>
   </table>
-  <div class="foot"><span>Bachat Bol</span><span>8</span></div>
+  <div class="foot"><span>Bachat Bol</span><span>10</span></div>
 </section>
 
 <!-- 9 -->
@@ -227,7 +256,7 @@
     <div class="card"><div class="when">Months 5–6</div><h3>Block-level pilot</h3><p>~100 groups with their trainers. Export for bank linkage. Paid by the NGO or livelihood mission per group; free for members.</p></div>
   </div>
   <p class="measure">What we'll measure: <b>errors caught by the read-back</b> · <b>cash mismatches explained</b> · <b>meeting time</b> · <b>members who can say their own balance afterwards</b></p>
-  <div class="foot"><span>Bachat Bol</span><span>9</span></div>
+  <div class="foot"><span>Bachat Bol</span><span>11</span></div>
 </section>
 
 <!-- 10 -->
@@ -248,7 +277,7 @@
     <h3 style="font-size:30px">Try it: akshat-2011.github.io/bachat-bol</h3>
     <p style="color:#fff">Code: github.com/Akshat-2011/bachat-bol · Say "मीटिंग शुरू" or tap the example phrases.</p>
   </div>
-  <div class="foot"><span>Bachat Bol</span><span>10</span></div>
+  <div class="foot"><span>Bachat Bol</span><span>12</span></div>
 </section>
 
 </body>

@@ -6,7 +6,7 @@ The hard rules and layout above apply in full. The notes below are things that a
 
 ## Keep these in sync
 
-- **The demo meeting exists in three places:** `DEMO_LINES` in `public/js/app.js` (the "Try saying" buttons and `#selftest`), `DEMO` in `test/ledger.test.mjs`, and the story in `pitch/demo-script.md` and `pitch/deck.html` (slide 5). Changing a line or an amount means updating all three, plus the expected totals in the tests. `pitch/Bachat-Bol-pitch.pdf` is an export of `deck.html`; it isn't rebuilt automatically, so it goes stale when the deck changes.
+- **The demo meeting exists in three places:** `DEMO_LINES` in `public/js/app.js` (the "Try saying" buttons and `#selftest`), `DEMO` in `test/ledger.test.mjs`, and the story in `pitch/demo-script.md` and `pitch/deck.html` (slide 6). Changing a line or an amount means updating all three, plus the expected totals in the tests. `pitch/Bachat-Bol-pitch.pdf` is an export of `deck.html`; it isn't rebuilt automatically, so it goes stale when the deck changes.
 - **The demo story is deliberate.** The read-back catches what members can hear (a duplicate saving, a wrong interest amount). The cash count catches what no read-back can: money announced but never handed over ("अनीता ने बचत नहीं दी"). Don't make the cash count catch something the read-back should have caught.
 - **Saved state:** the app keeps the meeting in `localStorage` under `STORE` in `app.js`. If the demo group or the state shape changes, bump the key (`bachatbol.v2` → `v3`) so old browsers don't load stale data.
 
