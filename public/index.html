@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bachat Bol</title>
   <meta name="description" content="Voice-first bookkeeping for self-help group meetings" />
-  <meta name="theme-color" content="#8a2b1f" />
-  <link rel="preload" href="fonts/hind-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/rozhaone-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="#1f2d5c" />
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/anek-devanagari.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -21,6 +21,7 @@
         <button type="button" data-lang="en-IN" aria-pressed="false">Hinglish</button>
       </div>
     </div>
+    <div class="print-strip" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -41,8 +42,7 @@
     </section>
 
     <section class="talk" aria-labelledby="talk-h">
-      <h2 id="talk-h" class="rule-h">Said and read back</h2>
-      <div id="log" class="log" aria-live="polite"></div>
+      <h2 id="talk-h" class="sr">Said and read back</h2>
       <div class="controls">
         <button id="mic" class="mic" type="button" aria-label="Start speaking">
           <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
@@ -58,6 +58,7 @@
           <button type="submit">Send</button>
         </form>
       </div>
+      <div id="log" class="log" aria-live="polite"></div>
       <details class="try" open>
         <summary>Try saying: the demo meeting, in order</summary>
         <div id="chips" class="chips" lang="hi"></div>
