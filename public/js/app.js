@@ -113,7 +113,7 @@ const WAIT_PAUSE_MS = 3000;
 
 function startListening() {
   if (busy || listening) return;
-  if (!SR) { status("इस ब्राउज़र में आवाज़ नहीं चलती, Chrome खोलिए या नीचे लिखिए · Voice needs Chrome/Edge; type below"); return; }
+  if (!SR) { status("Voice input needs Chrome or Edge. Type the entry below instead."); return; }
   stopSpeaking();
   const r = (rec = new SR());
   r.lang = lang;
@@ -161,9 +161,9 @@ function startListening() {
     if (e.error === "aborted") return;
     errored = true;
     finished = true;
-    if (e.error === "not-allowed") status("माइक की अनुमति नहीं है · Microphone blocked; allow it or type below");
-    else if (e.error === "no-speech") status("कुछ सुनाई नहीं दिया · Didn't hear anything");
-    else if (e.error === "network") status("आवाज़ सेवा तक नहीं पहुँच पाए, Google Chrome खोलिए या नीचे लिखिए · Speech service unreachable (Chromium/Brave can't use it); use Google Chrome or Edge, or type below");
+    if (e.error === "not-allowed") status("Microphone is blocked. Allow it in the address bar, or type below.");
+    else if (e.error === "no-speech") status("Didn't hear anything. Tap the mic and try again.");
+    else if (e.error === "network") status("Can't reach the speech service (Chromium and Brave can't use it). Open Google Chrome or Edge, or type below.");
     else status("Voice error: " + e.error);
   };
   r.onend = () => {
@@ -198,14 +198,14 @@ function startListening() {
     $("interim").textContent = "";
     const text = heard();
     if (text && !cancelled) handle(text);
-    else if (!errored && !cancelled && !busy) status("माइक दबाइए और बोलिए · Tap the mic and speak");
+    else if (!errored && !cancelled && !busy) status("Tap the mic and speak");
   };
   ["start", "audiostart", "speechstart", "speechend", "audioend"].forEach((ev) => r.addEventListener(ev, () => dbg(ev)));
   dbg("start listening lang=" + lang);
   r.start();
   listening = true;
   $("mic").classList.add("listening");
-  status("सुन रहे हैं… · Listening… (tap to stop)");
+  status("Listening… tap to stop");
   stopSoon(WAIT_FIRST_MS);
 }
 
@@ -228,7 +228,7 @@ async function toActions(text) {
 async function handle(text) {
   addMsg("user", text);
   busy = true; $("mic").classList.add("busy");
-  status("समझ रहे हैं… · Understanding…");
+  status("Understanding…");
   const { actions, via } = await toActions(text);
   const { say, changed } = L.apply(st, actions, text);
   freshIds = new Set(changed);
@@ -237,9 +237,9 @@ async function handle(text) {
   save();
   render();
   addMsg("app", say);
-  status("बोल रहे हैं… · Reading back…");
+  status("Reading back…");
   speak(say, () => {
-    status(st.meeting.closed ? "मीटिंग बंद · Meeting closed" : "माइक दबाइए और बोलिए · Tap the mic and speak");
+    status(st.meeting.closed ? "Meeting closed" : "Tap the mic and speak");
     if (!st.meeting.closed && $("autolisten").checked && !SELFTEST) startListening();
   });
 }
@@ -252,25 +252,28 @@ function addMsg(kind, text) {
   d.className = "msg " + kind;
   d.textContent = text;
   $("log").appendChild(d);
-  $("log").scrollTop = $("log").scrollHeight;
+  const end = () => { $("log").scrollTop = $("log").scrollHeight; };
+  end();
+  requestAnimationFrame(end);
+  document.fonts?.ready.then(end); // webfonts change line heights after the first layout
 }
 
 function showEngine(e) {
   $("engine").textContent = e === "claude" ? "Speech understanding: Claude"
-    : e === "fallback" ? "Claude unavailable, using built-in rules" : "Built-in rules · no API key needed";
+    : e === "fallback" ? "Claude unavailable, using built-in rules" : "Built-in rules, no API key needed";
 }
 
 function render() {
   const g = st.group, mt = st.meeting, t = L.totals(st);
-  const date = new Date(mt.date + "T12:00:00").toLocaleDateString("hi-IN", { day: "numeric", month: "long", year: "numeric" });
-  $("group-line").textContent = `${g.name_hi} · बैठक ${mt.no} · ${date}`;
+  const date = new Date(mt.date + "T12:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  $("group-line").textContent = `${g.name}, ${g.village} · Meeting ${mt.no} · ${date}`;
   $("c-open").textContent = "₹" + fmt(mt.opening_cash);
   $("c-in").textContent = "+₹" + fmt(t.inflow);
   $("c-out").textContent = "−₹" + fmt(t.outflow);
   $("c-exp").textContent = "₹" + fmt(t.expected_cash);
   // money the group can lend: box + bank. Show how much it just moved, e.g. "−2,000" when a loan goes out.
   $("c-avail").textContent = "₹" + fmt(t.available_to_lend);
-  $("c-avail-split").textContent = `बॉक्स ₹${fmt(t.expected_cash)} + बैंक ₹${fmt(t.bank_balance)} · box + bank`;
+  $("c-avail-split").textContent = `Box ₹${fmt(t.expected_cash)} + bank ₹${fmt(t.bank_balance)}`;
   const delta = $("c-avail-delta");
   if (prevAvail != null && prevAvail !== t.available_to_lend) {
     const d = t.available_to_lend - prevAvail;
@@ -286,24 +289,8 @@ function render() {
   if (c) {
     const ok = c.diff === 0;
     $("c-count").className = "count " + (ok ? "ok" : "off");
-    $("c-count").textContent = `${ok ? "✓" : "✗"} गिनती ₹${fmt(c.amount)}, किताब ₹${fmt(c.expected)} · ` +
-      (ok ? "मिलान हुआ · matches" : `₹${fmt(Math.abs(c.diff))} ${c.diff < 0 ? "कम · short" : "ज़्यादा · extra"}`);
-  }
-
-  const mem = $("members");
-  mem.innerHTML = "";
-  for (const m of g.members) {
-    const d = L.memberToday(st, m.id);
-    const c = document.createElement("span");
-    c.className = "chip" + (!d.present ? " absent" : d.saving ? " saved" : "");
-    c.textContent = L.hiName(st, m.id);
-    if (d.loan_outstanding) {
-      const s = document.createElement("span");
-      s.className = "loan";
-      s.textContent = "लोन ₹" + fmt(d.loan_outstanding);
-      c.appendChild(s);
-    }
-    mem.appendChild(c);
+    $("c-count").textContent = `Counted ₹${fmt(c.amount)}, books say ₹${fmt(c.expected)}: ` +
+      (ok ? "matches" : `₹${fmt(Math.abs(c.diff))} ${c.diff < 0 ? "short" : "extra"}`);
   }
 
   renderPassbook();
@@ -330,14 +317,15 @@ function renderPassbook() {
     const name = el("th", "name");
     name.scope = "row";
     if (mt.closed) {
-      const play = el("button", "play", "▶");
+      const play = el("button", "play");
       play.type = "button";
-      play.setAttribute("aria-label", `${l.name_hi} का हिसाब सुनाइए · Play balance`);
+      play.innerHTML = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.5v9l7.5-4.5z"/></svg>';
+      play.setAttribute("aria-label", `Play balance aloud: ${l.name_hi}`);
       play.addEventListener("click", () => speak(L.memberVoiceNote(st, l.id)));
       name.appendChild(play);
     }
     name.append(l.name_hi);
-    if (!l.present) name.appendChild(el("span", "away", "अनुपस्थित · absent"));
+    if (!l.present) name.appendChild(el("span", "away", "Absent"));
     tr.appendChild(name);
     for (const k of PB_COLS) {
       const v = l[k];
@@ -353,25 +341,25 @@ function renderPassbook() {
   const foot = $("pb-foot");
   foot.innerHTML = "";
   const tr = el("tr");
-  const lab = el("th", "name", "कुल · Total");
+  const lab = el("th", "name", "Total");
   lab.scope = "row";
   tr.appendChild(lab);
-  for (const k of PB_COLS) tr.appendChild(el("td", k + (PB_RUNNING.has(k) ? " run" : ""), fmt(pb.total[k])));
+  for (const k of PB_COLS) tr.appendChild(el("td", k + (PB_RUNNING.has(k) ? " run" : "") + (pb.total[k] ? "" : " zero"), fmt(pb.total[k])));
   foot.appendChild(tr);
 
   const ch = $("pb-changes");
   ch.innerHTML = "";
   if (pb.changes.length) {
-    ch.appendChild(el("h3", null, `सुधार · Changes (${pb.changes.length})`));
+    ch.appendChild(el("h3", null, `Corrections (${pb.changes.length})`));
     const ul = el("ul");
     for (const c of pb.changes) {
       const li = el("li");
-      li.append(`${c.before.name_hi}, ${c.before.kind_hi} `, el("s", null, "₹" + fmt(c.before.amount)), " → ");
+      li.append(`${c.before.name_hi}, `, el("span", "kind", L.KIND_EN[c.before.kind].toLowerCase()), " ", el("s", null, "₹" + fmt(c.before.amount)), " → ");
       if (c.after) {
         const who = c.after.name_hi !== c.before.name_hi ? `${c.after.name_hi}, ` : "";
-        const kind = c.after.kind_hi !== c.before.kind_hi ? `${c.after.kind_hi} ` : "";
-        li.appendChild(el("b", "fix", `${who}${kind}₹${fmt(c.after.amount)}`));
-      } else li.appendChild(el("b", "cut", "हटाई गई · removed"));
+        if (c.after.kind !== c.before.kind) li.appendChild(el("span", "kind", L.KIND_EN[c.after.kind].toLowerCase() + " "));
+        li.appendChild(el("b", "fix", `${who}₹${fmt(c.after.amount)}`));
+      } else li.appendChild(el("b", "cut", "Removed"));
       ul.appendChild(li);
     }
     ch.appendChild(ul);
@@ -397,7 +385,7 @@ $("typed").addEventListener("submit", (e) => {
   handle(v);
 });
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
-  document.querySelectorAll(".lang button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".lang button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
   lang = b.dataset.lang;
 }));
 for (const line of DEMO_LINES) {
