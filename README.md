@@ -11,7 +11,17 @@ In a self-help group (SHG), women pool savings and lend to each other. Every rup
 
 **Live demo:** https://akshat-2011.github.io/bachat-bol/ (works in Chrome; tap the example phrases if you don't want to use the mic)
 
-## Run it locally (no keys needed)
+## Run it with Docker (no keys needed)
+
+```bash
+git clone https://github.com/Akshat-2011/bachat-bol.git
+cd bachat-bol
+docker compose up --build   # http://localhost:3000
+```
+
+No `.env` file is needed: the app starts on its built-in speech rules. To try Claude mode, copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`; without it, Claude mode simply reports that the key isn't set. Use `HOST_PORT=8080 docker compose up` if port 3000 is taken.
+
+## Run it locally with Node (no keys needed)
 
 Requires Node 18+ and Chrome or Edge (for in-browser speech recognition).
 
@@ -20,7 +30,7 @@ git clone https://github.com/Akshat-2011/bachat-bol.git
 cd bachat-bol
 npm install
 npm start        # http://localhost:3000
-npm test         # 13 tests: parser + ledger
+npm test         # parser + ledger tests
 ```
 
 Allow the microphone and say *"मीटिंग शुरू"*, or tap the phrases under **Try saying** to run the whole demo meeting without speaking.
