@@ -262,7 +262,7 @@ export function livePassbook(st) {
   const sum = (k) => lines.reduce((a, l) => a + l[k], 0);
   const keys = ["saving", "savings_total", "loan", "repayment", "interest", "fine", "paid_today", "loan_outstanding"];
   const total = Object.fromEntries(keys.map((k) => [k, sum(k)]));
-  const side = (x) => x && { name_hi: hiName(st, x.member_id), kind_hi: KIND_HI[x.kind], amount: x.amount };
+  const side = (x) => x && { name_hi: hiName(st, x.member_id), kind: x.kind, kind_hi: KIND_HI[x.kind], amount: x.amount };
   const changes = st.meeting.corrections.map((c) => ({ before: side(c.before), after: side(c.after) }));
   return { lines, total, changes };
 }

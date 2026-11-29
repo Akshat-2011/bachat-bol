@@ -6,7 +6,7 @@ The hard rules and layout above apply in full. The notes below are things that a
 
 ## Keep these in sync
 
-- **The demo meeting exists in three places:** `DEMO_LINES` in `public/js/app.js` (the "Try saying" buttons and `#selftest`), `DEMO` in `test/ledger.test.mjs`, and the story in `pitch/demo-script.md` and `pitch/deck.html` (slide 6). Changing a line or an amount means updating all three, plus the expected totals in the tests. `pitch/Bachat-Bol-pitch.pdf` is an export of `deck.html`; it isn't rebuilt automatically, so it goes stale when the deck changes.
+- **The demo meeting exists in three places:** `DEMO_LINES` in `public/js/demo.js` (the "Try saying" buttons and `#selftest`; `DEMO_LINES_HINGLISH` beside it is the same meeting in Latin script, shown when Hinglish is selected, and a parser test checks each pair parses alike), `DEMO` in `test/ledger.test.mjs`, and the story in `pitch/demo-script.md` and `pitch/deck.html` (slide 6). Changing a line or an amount means updating all three, plus the expected totals in the tests. `pitch/Bachat-Bol-pitch.pdf` is an export of `deck.html`; it isn't rebuilt automatically, so it goes stale when the deck changes.
 - **The demo story is deliberate.** The read-back catches what members can hear (a duplicate saving, a wrong interest amount). The cash count catches what no read-back can: money announced but never handed over ("अनीता ने बचत नहीं दी"). Don't make the cash count catch something the read-back should have caught.
 - **Saved state:** the app keeps the meeting in `localStorage` under `STORE` in `app.js`. If the demo group or the state shape changes, bump the key (`bachatbol.v2` → `v3`) so old browsers don't load stale data.
 
@@ -19,6 +19,7 @@ The hard rules and layout above apply in full. The notes below are things that a
 
 ## Speech in and out
 
+- **Hinglish mode changes the script on screen, not the voice.** `show()` in `app.js` runs displayed text through `toLatin()` (`public/js/script.js`); `speak()` always gets the Devanagari. A new Hindi word in a read-back or minutes template needs a Hinglish spelling in `WORDS`, or `test/script.test.mjs` fails.
 - **Use `stopSpeaking()`, never `speechSynthesis.cancel()` directly.** `speak()` numbers each read-back so callbacks from an interrupted one are ignored. Chrome fires `onend`/`onerror` for cancelled utterances; without the guard, an interrupted read-back starts the mic, which cuts off the next read-back.
 - Long read-backs are split into sentences because Chrome stops a single utterance after about 15 seconds.
 - The recogniser restarts when Chrome ends a session early, with a pause and a limit of three quick restarts. Don't remove the limit: a tight restart loop pins the CPU.

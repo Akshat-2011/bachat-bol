@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { normalize, findAmounts, parseUtterance } from "../public/js/parse.js";
 import { demoGroup } from "../public/js/group.js";
+import { DEMO_LINES, DEMO_LINES_HINGLISH } from "../public/js/demo.js";
 
 const members = demoGroup().members;
 const parse = (t, last = { id: 1 }) => parseUtterance(t, members, { last });
@@ -70,4 +71,14 @@ test("a member who didn't pay removes her entry instead of recording one", () =>
   assert.deepEqual(parse("कमला नहीं आई"), [{ type: "absent", member_id: "kamla" }]);
   assert.deepEqual(parse("नहीं, ब्याज 40 था", { member_id: "geeta", kind: "interest", amount: 50 }),
     [{ type: "correct_last", member_id: null, kind: "interest", amount: 40 }]);
+});
+
+test("the Hinglish demo lines parse exactly like the Hindi ones", () => {
+  const members = demoGroup().members;
+  const last = { member_id: "geeta", kind: "interest", amount: 50 }; // context for "no, interest was 40" and "wrong, remove it"
+  assert.equal(DEMO_LINES_HINGLISH.length, DEMO_LINES.length);
+  DEMO_LINES.forEach((hi, i) => {
+    const en = DEMO_LINES_HINGLISH[i];
+    assert.deepEqual(parseUtterance(en, members, { last }), parseUtterance(hi, members, { last }), `${hi} / ${en}`);
+  });
 });

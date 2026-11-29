@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T14:43:54+00:00",
+  "title": "Design System: Bachat Bol",
+  "extensions": {
+    "colorMeta": {
+      "indigo": {
+        "role": "primary",
+        "displayName": "Indigo",
+        "canonical": "oklch(31.3% 0.086 269)",
+        "tonalRamp": [
+          "#070b15",
+          "#1d2439",
+          "#354162",
+          "#4f5f8d",
+          "#6f81b1",
+          "#95a4cb",
+          "#bec9e5",
+          "#e8eeff"
+        ]
+      },
+      "indigo-2": {
+        "role": "primary",
+        "displayName": "Deep Indigo",
+        "canonical": "oklch(26.7% 0.069 268)",
+        "tonalRamp": [
+          "#080b13",
+          "#1e2535",
+          "#37415c",
+          "#526085",
+          "#7281a8",
+          "#98a5c4",
+          "#c0c9e0",
+          "#e9eefc"
+        ]
+      },
+      "indigo-3": {
+        "role": "primary",
+        "displayName": "Raised Indigo",
+        "canonical": "oklch(36.9% 0.096 269)",
+        "tonalRamp": [
+          "#070b16",
+          "#1c243c",
+          "#344065",
+          "#4d5e93",
+          "#6d80b7",
+          "#94a4d0",
+          "#bdc9e8",
+          "#e7eeff"
+        ]
+      },
+      "madder": {
+        "role": "secondary",
+        "displayName": "Madder",
+        "canonical": "oklch(59.2% 0.141 38)",
+        "tonalRamp": [
+          "#180502",
+          "#3f170a",
+          "#6b2c17",
+          "#9b4225",
+          "#c16447",
+          "#da9078",
+          "#f1bbaa",
+          "#ffe6dc"
+        ]
+      },
+      "madder-ink": {
+        "role": "secondary",
+        "displayName": "Madder Ink",
+        "canonical": "oklch(50.3% 0.136 34)",
+        "tonalRamp": [
+          "#180503",
+          "#3f170e",
+          "#6b2c1e",
+          "#9a422f",
+          "#c0644f",
+          "#d98f7e",
+          "#f0bbad",
+          "#ffe6de"
+        ]
+      },
+      "madder-light": {
+        "role": "secondary",
+        "displayName": "Light Madder",
+        "canonical": "oklch(78.9% 0.096 39)",
+        "tonalRamp": [
+          "#140704",
+          "#381d14",
+          "#603527",
+          "#8b4f3b",
+          "#af705b",
+          "#ca9786",
+          "#e5c0b3",
+          "#ffe9e2"
+        ]
+      },
+      "marigold": {
+        "role": "tertiary",
+        "displayName": "Marigold",
+        "canonical": "oklch(80.9% 0.138 85)",
+        "tonalRamp": [
+          "#120900",
+          "#342100",
+          "#593c00",
+          "#815a00",
+          "#a47b03",
+          "#c0a15c",
+          "#ddc798",
+          "#faedd3"
+        ]
+      },
+      "marigold-wash": {
+        "role": "tertiary",
+        "displayName": "Marigold Wash",
+        "canonical": "oklch(90.8% 0.084 90)",
+        "tonalRamp": [
+          "#0f0b02",
+          "#2d240c",
+          "#4e411a",
+          "#725f2a",
+          "#94814c",
+          "#b3a47c",
+          "#d3c9ac",
+          "#f4eede"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Leaf",
+        "canonical": "oklch(47.6% 0.078 162)",
+        "tonalRamp": [
+          "#040e08",
+          "#132b1f",
+          "#254b39",
+          "#396e55",
+          "#5b9076",
+          "#87b09b",
+          "#b5d1c2",
+          "#e3f3ea"
+        ]
+      },
+      "leaf-light": {
+        "role": "tertiary",
+        "displayName": "Light Leaf",
+        "canonical": "oklch(80.6% 0.084 160)",
+        "tonalRamp": [
+          "#030e08",
+          "#112b1e",
+          "#234b37",
+          "#366e52",
+          "#589173",
+          "#86b199",
+          "#b3d2c0",
+          "#e2f4e9"
+        ]
+      },
+      "cotton": {
+        "role": "neutral",
+        "displayName": "Undyed Cotton",
+        "canonical": "oklch(95.3% 0.016 86)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#44423c",
+          "#656158",
+          "#868279",
+          "#a8a59e",
+          "#cbc9c4",
+          "#f0eeeb"
+        ]
+      },
+      "cotton-2": {
+        "role": "neutral",
+        "displayName": "Indigo-Tinted Cotton",
+        "canonical": "oklch(84.7% 0.050 274)",
+        "tonalRamp": [
+          "#090b11",
+          "#212431",
+          "#3c4155",
+          "#59607b",
+          "#7a819e",
+          "#9ea4bb",
+          "#c4c8d9",
+          "#ebeef8"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Indigo Ink",
+        "canonical": "oklch(27.3% 0.068 271)",
+        "tonalRamp": [
+          "#080b13",
+          "#1f2435",
+          "#39415b",
+          "#546084",
+          "#7481a7",
+          "#9aa4c3",
+          "#c1c9df",
+          "#eaeefb"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(47.2% 0.036 275)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22252e",
+          "#3e4150",
+          "#5b6074",
+          "#7c8196",
+          "#a0a4b5",
+          "#c5c9d5",
+          "#eceef5"
+        ]
+      },
+      "thread": {
+        "role": "neutral",
+        "displayName": "Thread",
+        "canonical": "oklch(87.2% 0.026 85)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#28251e",
+          "#464137",
+          "#676052",
+          "#898173",
+          "#aaa499",
+          "#cdc9c0",
+          "#f1eee9"
+        ]
+      },
+      "run": {
+        "role": "neutral",
+        "displayName": "Carried Forward",
+        "canonical": "oklch(91.8% 0.024 86)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#28251f",
+          "#464138",
+          "#676153",
+          "#888274",
+          "#aaa499",
+          "#ccc9c1",
+          "#f0eeea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "App name in the masthead."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Passbook and Minutes headings."
+      },
+      "readback": {
+        "displayName": "Read-back",
+        "purpose": "The newest read-back card."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Mic status line."
+      },
+      "member-name": {
+        "displayName": "Member name",
+        "purpose": "Row heads in the passbook."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Transcript, typed entry, minutes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked labels naming a block of figures: Cash box, column groups, Total, Corrections, Absent, Said."
+      },
+      "figure-hero": {
+        "displayName": "Figure hero",
+        "purpose": "Available to lend."
+      },
+      "figure-large": {
+        "displayName": "Figure large",
+        "purpose": "Cash tally figures."
+      },
+      "figure-table": {
+        "displayName": "Figure table",
+        "purpose": "Passbook cells; 700 when non-zero or carried."
+      }
+    },
+    "shadows": [
+      {
+        "name": "mic-lift",
+        "value": "0 10px 24px -10px rgb(0 0 0 / 0.55)",
+        "purpose": "The mic only."
+      },
+      {
+        "name": "page-lift",
+        "value": "0 24px 48px -24px rgb(0 0 0 / 0.6)",
+        "purpose": "The passbook page only; removed in print."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing for every transition and keyframe."
+      },
+      {
+        "name": "hover",
+        "value": "0.18-0.2s",
+        "purpose": "Colour and press transitions on controls."
+      },
+      {
+        "name": "card-in",
+        "value": "0.5s, fade from 6px above",
+        "purpose": "Newest read-back card entering."
+      },
+      {
+        "name": "press",
+        "value": "0.55s, scale 1.18 and 20% opacity to rest",
+        "purpose": "Changed passbook cells reprinting."
+      },
+      {
+        "name": "delta-in",
+        "value": "0.6s, drop from 6px above",
+        "purpose": "Available-to-lend delta pill."
+      },
+      {
+        "name": "ripple",
+        "value": "1.6s infinite, two rings staggered 0.8s, scale to 1.6",
+        "purpose": "Listening mic; replaced by a static 4px marigold outline under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 520px"
+      },
+      {
+        "name": "stacked",
+        "value": "max-width: 999px"
+      },
+      {
+        "name": "two-column",
+        "value": "min-width: 1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Mic",
+      "kind": "button",
+      "refersTo": "mic",
+      "description": "The one big control; madder at rest, marigold with ripples while listening.",
+      "html": "<div style=\"display:flex;gap:24px;padding:24px;background:#1f2d5c\"><button class=\"ds-mic\" aria-label=\"Start speaking\"><svg viewBox=\"0 0 24 24\" width=\"40\" height=\"40\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z\"/></svg></button><button class=\"ds-mic ds-listening\" aria-label=\"Listening\"><svg viewBox=\"0 0 24 24\" width=\"40\" height=\"40\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z\"/></svg></button></div>",
+      "css": ".ds-mic{width:96px;height:96px;border-radius:50%;border:0;background:#c25b3a;color:#f4efe4;display:grid;place-items:center;position:relative;cursor:pointer;box-shadow:0 10px 24px -10px rgb(0 0 0/.55);transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .2s cubic-bezier(.16,1,.3,1)}.ds-mic:hover{background:#cf6a48}.ds-mic:active{transform:scale(.95)}.ds-mic:focus-visible{outline:2px solid #e9b949;outline-offset:5px}.ds-mic.ds-listening{background:#e9b949;color:#1b2448}.ds-mic.ds-listening::before,.ds-mic.ds-listening::after{content:\"\";position:absolute;inset:-3px;border-radius:50%;border:3px solid #e9b949;animation:ds-ripple 1.6s cubic-bezier(.16,1,.3,1) infinite;pointer-events:none}.ds-mic.ds-listening::after{animation-delay:.8s}@keyframes ds-ripple{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}@media (prefers-reduced-motion:reduce){.ds-mic.ds-listening::before,.ds-mic.ds-listening::after{display:none}.ds-mic.ds-listening{outline:4px solid #e9b949;outline-offset:4px}}"
+    },
+    {
+      "name": "Read-back Card",
+      "kind": "card",
+      "refersTo": "readback-card",
+      "description": "The newest turn: what was said, then the read-back framed in marigold.",
+      "html": "<div class=\"ds-log\"><p class=\"ds-said\">गीता ने 100 बचत दी</p><p class=\"ds-readback\">गीता, बचत 100 रुपये। सही है?</p><p class=\"ds-earlier\">सुनीता, बचत 100 रुपये लिखी।</p></div>",
+      "css": ".ds-log{background:#1f2d5c;padding:24px;display:grid;gap:2px;font:17px/1.45 'Anek Devanagari','Noto Sans Devanagari',system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums}.ds-log p{margin:0;padding:7px 2px}.ds-said{color:#f4efe4}.ds-said::before{content:\"Said: \";font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.ds-readback{margin-bottom:6px!important;padding:16px 18px!important;border:2px solid #e9b949;border-radius:10px;font-size:22px;line-height:1.4;font-weight:600;color:#f4efe4;animation:ds-card-in .5s cubic-bezier(.16,1,.3,1)}.ds-earlier{color:#c2cbee}@keyframes ds-card-in{from{opacity:0;transform:translateY(-6px)}}"
+    },
+    {
+      "name": "Passbook Lines",
+      "kind": "custom",
+      "refersTo": "passbook-page",
+      "description": "Cotton page; carried columns on the run ground; the touched row washes marigold and its changed cells press in.",
+      "html": "<div class=\"ds-pb\"><table><thead><tr><th class=\"ds-n\">Member</th><th>Today</th><th class=\"ds-run\">Total</th><th>Installment</th><th class=\"ds-run\">Balance</th></tr></thead><tbody><tr><th class=\"ds-n\">सुनीता</th><td class=\"ds-in\">100</td><td class=\"ds-run ds-b\">2,400</td><td class=\"ds-z\">–</td><td class=\"ds-run ds-z\">0</td></tr><tr class=\"ds-touched\"><th class=\"ds-n\">गीता</th><td class=\"ds-in ds-bump\">100</td><td class=\"ds-run ds-b ds-bump\">2,400</td><td class=\"ds-in\">500</td><td class=\"ds-run ds-owed\">4,500</td></tr></tbody></table></div>",
+      "css": ".ds-pb{background:#f4efe4;color:#1b2448;border-radius:10px;overflow:hidden;box-shadow:0 24px 48px -24px rgb(0 0 0/.6)}.ds-pb table{width:100%;border-collapse:separate;border-spacing:0;font:18px/1.3 'BB Figures',Hind,'Anek Devanagari',system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums}.ds-pb th,.ds-pb td{padding:13px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #ddd4c2}.ds-pb thead th{font:600 13px/1.2 'Anek Devanagari',system-ui,sans-serif;color:#555a70;border-bottom:2px solid #1b2448}.ds-pb .ds-n{text-align:left;padding-left:22px}.ds-pb tbody .ds-n{font:600 20px/1.25 'Anek Devanagari',system-ui,sans-serif}.ds-pb .ds-run{background:#ebe3d2}.ds-pb .ds-b{font-weight:700}.ds-pb .ds-in{color:#2d6a4f;font-weight:700}.ds-pb .ds-owed{color:#a3402a;font-weight:700}.ds-pb .ds-z{color:color-mix(in srgb,#555a70 60%,#f4efe4)}.ds-pb tr.ds-touched>*{background:#f6dfa0}.ds-pb .ds-bump{animation:ds-press .55s cubic-bezier(.16,1,.3,1)}@keyframes ds-press{0%{transform:scale(1.18);opacity:.2}100%{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.ds-pb .ds-bump{animation:none}}"
+    },
+    {
+      "name": "Cash Tally",
+      "kind": "card",
+      "refersTo": "tally-cell",
+      "description": "2x2 seamed indigo grid; Box should hold inverts to cotton.",
+      "html": "<dl class=\"ds-tally\"><div><dt>Opening cash</dt><dd>₹2,350</dd></div><div><dt>Money in</dt><dd class=\"ds-plus\">+₹1,240</dd></div><div><dt>Money out</dt><dd class=\"ds-minus\">−₹2,000</dd></div><div class=\"ds-exp\"><dt>Box should hold</dt><dd>₹1,590</dd></div></dl>",
+      "css": ".ds-tally{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#172347;border-radius:10px;overflow:hidden;max-width:460px;font-family:'Anek Devanagari',system-ui,sans-serif}.ds-tally div{background:#1f2d5c;padding:10px 14px;display:grid}.ds-tally dt{font-size:14px;color:#c2cbee;line-height:1.3}.ds-tally dd{margin:0;font:700 26px/1.2 'BB Figures',Hind,system-ui,sans-serif;color:#f4efe4}.ds-tally .ds-plus{color:#8fd1ad}.ds-tally .ds-minus{color:#f0a58c}.ds-tally .ds-exp{background:#f4efe4}.ds-tally .ds-exp dt,.ds-tally .ds-exp dd{color:#1b2448}"
+    },
+    {
+      "name": "Button on Indigo",
+      "kind": "button",
+      "refersTo": "button-on-indigo",
+      "description": "Cotton fill on the shell (Send); hovers to marigold.",
+      "html": "<div style=\"background:#1f2d5c;padding:24px\"><button class=\"ds-btn-indigo\">Send</button></div>",
+      "css": ".ds-btn-indigo{border:0;background:#f4efe4;color:#1b2448;padding:10px 20px;font:700 17px/1.5 'Anek Devanagari',system-ui,sans-serif;border-radius:10px;cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1)}.ds-btn-indigo:hover{background:#e9b949}.ds-btn-indigo:focus-visible{outline:2px solid #e9b949;outline-offset:2px}"
+    },
+    {
+      "name": "Button on Cotton",
+      "kind": "button",
+      "refersTo": "button-on-cotton",
+      "description": "Ink fill on the page (Copy, Print); hovers to madder ink.",
+      "html": "<div style=\"background:#f4efe4;padding:24px\"><button class=\"ds-btn-cotton\">Copy</button></div>",
+      "css": ".ds-btn-cotton{border:0;background:#1b2448;color:#f4efe4;padding:10px 20px;font:700 17px/1.5 'Anek Devanagari',system-ui,sans-serif;border-radius:10px;cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1)}.ds-btn-cotton:hover{background:#a3402a}.ds-btn-cotton:focus-visible{outline:2px solid #e9b949;outline-offset:2px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Madder ink, the one end-of-meeting action (Start next meeting).",
+      "html": "<div style=\"background:#f4efe4;padding:24px\"><button class=\"ds-btn-primary\">Start next meeting</button></div>",
+      "css": ".ds-btn-primary{border:0;background:#a3402a;color:#f4efe4;padding:13px 22px;font:700 17px/1.5 'Anek Devanagari',system-ui,sans-serif;border-radius:10px;cursor:pointer}.ds-btn-primary:hover{background:#1b2448}.ds-btn-primary:focus-visible{outline:2px solid #e9b949;outline-offset:2px}"
+    },
+    {
+      "name": "Typed Entry",
+      "kind": "input",
+      "refersTo": "input-typed",
+      "description": "Deep-indigo well with a marigold caret and focus border.",
+      "html": "<div style=\"background:#1f2d5c;padding:24px\"><input class=\"ds-input\" placeholder=\"Or type an entry, e.g. गीता ने 100 बचत दी\"></div>",
+      "css": ".ds-input{width:100%;max-width:420px;padding:11px 14px;border:1px solid #2b3b72;border-radius:10px;background:#172347;color:#f4efe4;font:17px/1.5 'Anek Devanagari',system-ui,sans-serif;caret-color:#e9b949}.ds-input::placeholder{color:#c2cbee}.ds-input:focus-visible{outline:2px solid #e9b949;outline-offset:0;border-color:#e9b949}"
+    },
+    {
+      "name": "Language Toggle",
+      "kind": "nav",
+      "refersTo": "lang-toggle",
+      "description": "Hindi / Hinglish segmented pill; the only navigation.",
+      "html": "<div style=\"background:#1f2d5c;padding:24px\"><div class=\"ds-lang\" role=\"group\"><button class=\"ds-on\" aria-pressed=\"true\">Hindi</button><button aria-pressed=\"false\">Hinglish</button></div></div>",
+      "css": ".ds-lang{display:inline-flex;background:#172347;border-radius:999px;padding:4px}.ds-lang button{border:0;background:transparent;color:#c2cbee;padding:6px 16px;border-radius:999px;font:600 15px/1.5 'Anek Devanagari',system-ui,sans-serif;cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1)}.ds-lang button:hover{color:#f4efe4}.ds-lang button.ds-on{background:#f4efe4;color:#1b2448}.ds-lang button:focus-visible{outline:2px solid #e9b949;outline-offset:2px}"
+    },
+    {
+      "name": "Demo Chip",
+      "kind": "chip",
+      "refersTo": "chip-demo",
+      "description": "Numbered demo line; marigold order numeral.",
+      "html": "<div class=\"ds-chips\"><button>मीटिंग शुरू</button><button>कमला नहीं आई</button><button>सुनीता ने 100 रुपये बचत जमा की</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;counter-reset:ds-line;background:#1f2d5c;padding:24px}.ds-chips button{counter-increment:ds-line;border:1px solid #2b3b72;background:transparent;border-radius:999px;padding:5px 14px 5px 10px;font:15px/1.5 'Anek Devanagari',system-ui,sans-serif;color:#f4efe4;display:inline-flex;gap:8px;align-items:baseline;cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1),border-color .2s cubic-bezier(.16,1,.3,1)}.ds-chips button::before{content:counter(ds-line);font:700 12px/1 'BB Figures',Hind,system-ui,sans-serif;color:#e9b949}.ds-chips button:hover{background:#2b3b72;border-color:#e9b949}.ds-chips button:focus-visible{outline:2px solid #e9b949;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Meeting Printed on Indigo-Dyed Cotton",
+    "overview": "The screen is two cloths. A deep indigo shell carries the voice: the masthead, the cash tally, the mic, the transcript and the read-back. An undyed cotton page carries the money: the passbook and the minutes, printed in indigo ink like a paper SHG member passbook. Everything the room hears happens on indigo; everything the books record lands on cotton. A single strip of block-printed booti (a four-petal marigold flower between two dots, with a madder centre) runs under the masthead and is the only ornament.\n\nDensity is generous rather than ruled: roomy passbook rows (13px cell padding at 18px figures), a 2px-seam tally grid, one large read-back card. The system replaces a dense ruled-almanac look and refuses the white-card fintech default; there is one colour scheme, indigo shell and cotton page, with no light/dark switch.\n\nMarigold is the live dye. When an entry is read back, it appears as a marigold-bordered card on indigo and, at the same moment, the matching passbook line washes marigold on cotton while its changed cells press in like a block print settling. That double dyeing is the signature move.",
+    "keyCharacteristics": [
+      "Two surfaces only: indigo shell (voice) and cotton page (money). No nested boxes.",
+      "One live colour, marigold, shown in two places at once for the current entry.",
+      "Money direction is coloured: leaf for money in, madder for money out and amounts owed.",
+      "One family (Anek Devanagari) for everything worded; Hind lining figures for every amount.",
+      "Soft 10px corners, hairline seams, soft drop shadows on the two objects that float (mic, passbook).",
+      "A single SVG block-print strip as the only ornament; no raster imagery."
+    ],
+    "rules": [
+      {
+        "name": "The Two Cloths Rule",
+        "body": "Voice lives on indigo, money lives on cotton. A new panel picks one; it never introduces a third surface colour or a white card.",
+        "section": "colors"
+      },
+      {
+        "name": "The Live Dye Rule",
+        "body": "Marigold as a border or fill means \"this is the entry being heard now.\" Only the newest read-back card, the touched passbook row and the listening mic carry it as a surface or frame. Everywhere else marigold stays at accent scale (rings, carets, numerals, a 2px hover border).",
+        "section": "colors"
+      },
+      {
+        "name": "The Direction Rule",
+        "body": "Money in is leaf, money out and money owed is madder, on either cloth, using the variant tuned for that cloth. A loan balance is a positive amount in madder, never a negative number.",
+        "section": "colors"
+      },
+      {
+        "name": "The Script Rule",
+        "body": "UI labels are English. Spoken and member text (transcript, read-backs, names, minutes, demo chips) shows in Devanagari in Hindi mode and in Latin-script Hinglish in Hinglish mode; the voice always speaks Devanagari. Both scripts use the same Anek styles, so switching changes letters, never layout.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lining Figures Rule",
+        "body": "Every amount is Hind lining, tabular, Indian-grouped (1,500), whatever script surrounds it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Laid Sheet Rule",
+        "body": "Only the passbook page and the mic cast a shadow. Cards, tallies, chips and buttons stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every new panel on one of the two cloths: indigo (`#1f2d5c`) for voice and status, cotton (`#f4efe4`) for records and money.",
+      "**Do** dye the current entry marigold in both places at once: the 2px read-back frame and the passbook row wash (`#f6dfa0`).",
+      "**Do** colour amounts by direction with the variant for the surface: leaf / light leaf for money in, madder ink / light madder for money out and owed.",
+      "**Do** set every amount in Hind lining tabular figures through the \"BB Figures\" stack, with Indian grouping.",
+      "**Do** keep one 10px corner radius for rectangles and pills for toggles, chips and badges.",
+      "**Do** give every animation a reduced-motion fallback that keeps the state visible (the listening mic keeps a static marigold outline)."
+    ],
+    "donts": [
+      "**Don't** add white cards, nested boxes or a third surface colour; separation is seams and hairlines.",
+      "**Don't** use marigold as a frame or fill for anything that is not the live entry, the touched row or the listening mic.",
+      "**Don't** show a loan balance as a negative number or in green.",
+      "**Don't** add raster images, illustrations or a second ornament; the SVG block-print strip is the only decoration.",
+      "**Don't** add shadows beyond the mic lift and the page lift.",
+      "**Don't** add bilingual labels; UI labels are English and only spoken and member text switches script."
+    ]
+  }
+}
