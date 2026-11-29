@@ -93,9 +93,13 @@ main > * { min-width: 0; }
 .delta.down { background: var(--madder-light); color: var(--ink); }
 .delta.up { background: var(--leaf-light); color: var(--ink); }
 @keyframes delta-in { from { transform: translateY(-6px); opacity: 0; } }
-.count { margin: 12px 0 0; padding: 8px 12px; font-size: 15px; font-weight: 700; border-radius: var(--r); }
+.count { margin: 14px 0 0; padding: 12px 14px; display: grid; gap: 2px; border-radius: var(--r); animation: delta-in 0.6s var(--ease); }
+.count-big { font: 700 26px/1.2 var(--figures); }
+.count-sub { font-size: 15px; line-height: 1.4; color: var(--cotton); }
 .count.ok { background: color-mix(in srgb, var(--leaf-light) 20%, var(--indigo)); color: var(--leaf-light); }
-.count.off { background: color-mix(in srgb, var(--madder-light) 20%, var(--indigo)); color: var(--madder-light); }
+.count.off { background: color-mix(in srgb, var(--madder-light) 22%, var(--indigo)); color: var(--madder-light); border: 2px solid var(--madder-light); }
+.count.stale { background: var(--indigo-2); }
+.count.stale .count-sub { color: var(--cotton-2); }
 
 /* ---------- the voice loop: mic, then the newest read-back, then earlier lines ---------- */
 .controls { display: grid; grid-template-columns: auto 1fr; gap: 14px 18px; align-items: center; }
@@ -197,7 +201,7 @@ main > * { min-width: 0; }
 .pb thead .name { z-index: 3; text-align: left !important; }
 .pb tbody .name { font: 600 20px/1.25 var(--ui); color: var(--ink); }
 .pb .away { display: block; font: 600 12px/1.3 var(--ui); color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; }
-.pb td.zero { color: color-mix(in srgb, var(--ink-2) 60%, var(--cotton)); }
+.pb td.zero { color: var(--ink-2); font-weight: 400; }
 .pb td.saving:not(.zero), .pb td.repayment:not(.zero), .pb td.interest:not(.zero), .pb td.fine:not(.zero) { color: var(--leaf); font-weight: 700; }
 .pb td.loan:not(.zero), .pb td.loan_outstanding:not(.zero) { color: var(--madder-ink); font-weight: 700; }
 .pb .run { background: var(--run); font-weight: 700; }
@@ -220,6 +224,8 @@ main > * { min-width: 0; }
 /* Signature: the live line is dyed marigold, like the read-back card, and its changed cells press in. */
 .pb tr.touched > *, .pb tr.touched > .name { background: var(--marigold-wash); }
 .pb td.bump { animation: press 0.55s var(--ease); }
+/* entries a short or extra cash count points at: dashed madder, never marigold (marigold means "being read back now") */
+.pb td.check { outline: 2px dashed var(--madder-ink); outline-offset: -6px; }
 @keyframes press { 0% { transform: scale(1.18); opacity: 0.2; } 100% { transform: none; opacity: 1; } }
 
 .pb-changes:not(:empty) { padding: 14px 22px 18px; border-top: 1px solid var(--thread); }
@@ -270,7 +276,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 17px/1.65 var(--ui);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .delta, .pb td.bump, .log > .turn:first-child .msg.app { animation: none; }
+  .delta, .count, .pb td.bump, .log > .turn:first-child .msg.app { animation: none; }
   .mic.listening::before, .mic.listening::after { animation: none; display: none; }
   .mic.listening { outline: 4px solid var(--marigold); outline-offset: 4px; }
 }

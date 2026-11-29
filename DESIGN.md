@@ -206,8 +206,8 @@ Natural-dye inks on cloth: indigo, undyed cotton, madder red, haldi marigold and
 
 ### Secondary
 - **Madder** (`madder`): the mic at rest, and the centre dot of each booti in the strip.
-- **Madder Ink** (`madder-ink`): madder as text and fills on cotton. Loan taken and loan balance figures, struck-through old amounts, "Removed", the primary "Start next meeting" button, hover on ink buttons.
-- **Light Madder** (`madder-light`): money out on indigo. The "Money out" figure, the downward delta pill, the "off" cash-count banner.
+- **Madder Ink** (`madder-ink`): madder as text and fills on cotton. Loan taken and loan balance figures, struck-through old amounts, "Removed", the primary "Start next meeting" button, hover on ink buttons, and the 2px dashed outline on passbook cells that a short or extra cash count asks the room to recheck (never marigold, which means "being read back now").
+- **Light Madder** (`madder-light`): money out on indigo. The "Money out" figure, the downward delta pill, the "off" cash-count banner (2px border, the difference at figure-large size, and how many passbook entries are marked). A count made before the books changed drops to a quiet deep-indigo note asking for a recount.
 
 ### Tertiary
 - **Marigold** (`marigold`): the live dye. The read-back card border, the listening mic and its ripples, the interim transcript and input caret. It also marks interaction affordances (focus ring, text selection, Send-button hover, chip hover border, link hover, checkbox accent) and a handful of small printed accents (the block-print strip, demo-chip numerals, the disclosure triangle, the Devanagari name in the masthead, the language-switch note in the log).
@@ -219,7 +219,7 @@ Natural-dye inks on cloth: indigo, undyed cotton, madder red, haldi marigold and
 - **Undyed Cotton** (`cotton`): the passbook and minutes page, primary text on indigo, the "Box should hold" tally cell, the selected language segment, the Send button.
 - **Indigo-Tinted Cotton** (`cotton-2`): secondary text on indigo (tally labels, group line, earlier transcript lines, footer).
 - **Indigo Ink** (`ink`): all text on cotton; heavy 2px rules under the passbook header and above its total; ink buttons on cotton.
-- **Faded Ink** (`ink-2`): secondary text on cotton (column heads, passbook subtitle, "Absent", kind words in corrections). Zero cells use it mixed 60% into cotton so empty entries recede.
+- **Faded Ink** (`ink-2`): secondary text on cotton (column heads, passbook subtitle, "Absent", kind words in corrections). Zero cells use it at regular weight, so empty entries recede against the bold figures while staying above 4.5:1.
 - **Thread** (`thread`): hairline rules between passbook rows and above the corrections list.
 - **Carried Forward** (`run`): the ground of running-balance columns (Total saving, Loan balance), like the shaded columns of a paper passbook.
 

@@ -306,22 +306,31 @@ function render() {
   $("c-avail").textContent = "₹" + fmt(t.available_to_lend);
   $("c-avail-split").textContent = `Box ₹${fmt(t.expected_cash)} + bank ₹${fmt(t.bank_balance)}`;
   const delta = $("c-avail-delta");
+  // only for the entry that moved it: an old "+400" beside a later cash count reads as news
   if (prevAvail != null && prevAvail !== t.available_to_lend) {
     const d = t.available_to_lend - prevAvail;
     delta.textContent = (d < 0 ? "−" : "+") + fmt(Math.abs(d));
     delta.className = "delta " + (d < 0 ? "down" : "up");
     delta.hidden = false;
     delta.style.animation = "none"; void delta.offsetWidth; delta.style.animation = ""; // replay the pulse
-  }
+  } else delta.hidden = true;
   prevAvail = t.available_to_lend;
-  // the latest cash count, against what the books expected at that moment
-  const c = mt.cash_counts.at(-1);
-  $("c-count").hidden = !c;
-  if (c) {
+  // the latest cash count. Once the books change after it, it no longer describes the box: say so.
+  const c = mt.cash_counts.at(-1), cc = $("c-count");
+  const stale = c && c.expected !== t.expected_cash;
+  checkIds = new Set(c && !stale && c.diff !== 0 ? L.reconcile(st, c.amount).check_ids : []);
+  cc.hidden = !c;
+  cc.innerHTML = "";
+  if (c && stale) {
+    cc.className = "count stale";
+    cc.append(el("span", "count-sub", `Counted ₹${fmt(c.amount)} when the books said ₹${fmt(c.expected)}. The books have changed since: count the box again.`));
+  } else if (c) {
     const ok = c.diff === 0;
-    $("c-count").className = "count " + (ok ? "ok" : "off");
-    $("c-count").textContent = `Counted ₹${fmt(c.amount)}, books say ₹${fmt(c.expected)}: ` +
-      (ok ? "matches" : `₹${fmt(Math.abs(c.diff))} ${c.diff < 0 ? "short" : "extra"}`);
+    cc.className = "count " + (ok ? "ok" : "off");
+    cc.append(
+      el("span", "count-big", ok ? "Matches" : `₹${fmt(Math.abs(c.diff))} ${c.diff < 0 ? "short" : "extra"}`),
+      el("span", "count-sub", `Counted ₹${fmt(c.amount)}, books say ₹${fmt(c.expected)}.` +
+        (checkIds.size ? ` Check the ${checkIds.size} marked ${checkIds.size === 1 ? "entry" : "entries"} in the passbook.` : "")));
   }
 
   renderPassbook();
@@ -337,9 +346,12 @@ const PB_COLS = ["saving", "savings_total", "loan", "repayment", "interest", "lo
 const PB_RUNNING = new Set(["savings_total", "loan_outstanding"]); // balances carried from earlier meetings
 let pbPrev = null; // last values shown, to highlight the cells that just changed
 let prevAvail = null; // last 'available to lend' shown, to show how much it moved
+let checkIds = new Set(); // entries the latest (short or extra) cash count points at
+const KIND_COL = { saving: "saving", repayment: "repayment", interest: "interest", fine: "fine", loan: "loan" };
 function renderPassbook() {
   const pb = L.livePassbook(st), mt = st.meeting;
   const touched = new Set(mt.entries.filter((e) => freshIds.has(e.id)).map((e) => e.member_id));
+  const check = new Set(mt.entries.filter((e) => checkIds.has(e.id) && KIND_COL[e.kind]).map((e) => e.member_id + ":" + KIND_COL[e.kind]));
   const body = $("pb-rows");
   body.innerHTML = "";
   let firstTouched = null;
@@ -362,6 +374,7 @@ function renderPassbook() {
       const v = l[k];
       const td = el("td", k + (PB_RUNNING.has(k) ? " run" : "") + (v ? "" : " zero"), v ? fmt(v) : PB_RUNNING.has(k) ? "0" : "–");
       if (pbPrev && pbPrev[l.id] && pbPrev[l.id][k] !== v) td.classList.add("bump");
+      if (check.has(l.id + ":" + k)) { td.classList.add("check"); td.title = "Check this entry against the cash box"; }
       tr.appendChild(td);
     }
     if (touched.has(l.id)) { tr.classList.add("touched"); firstTouched ??= tr; }
