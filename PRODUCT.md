@@ -23,7 +23,7 @@ A meeting in a shared room: savings, loan installments, interest, fines, new loa
 - Static ES modules, no build step, no frontend framework; deployed to GitHub Pages from `public/`.
 - Must work offline and with no keys: **no CDN assets**; fonts are self-hosted in `public/fonts`.
 - Chrome Web Speech API (`hi-IN`, `en-IN`) for input, `speechSynthesis` for read-back.
-- **UI labels are English only** (no bilingual Hindi/English labels). Spoken read-backs, the transcript, member names and amounts stay Hindi.
+- **UI labels are English only** (no bilingual Hindi/English labels). In Hindi mode the transcript, read-backs, names and minutes show in Devanagari; in Hinglish mode all of them show in Latin script (`public/js/script.js`). Spoken read-backs are always Devanagari Hindi.
 - One demo group of 8 members, one device, state in `localStorage`.
 
 ## Brand Commitments
