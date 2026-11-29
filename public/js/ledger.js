@@ -210,7 +210,7 @@ export function reconcile(st, counted) {
   const expected = t.expected_cash;
   const diff = counted - expected; // negative = less cash than the books say
   const suspects = [];
-  if (diff === 0) return { expected, diff, suspects };
+  if (diff === 0) return { expected, diff, suspects, check_ids: [] };
   const gap = Math.abs(diff);
   const entries = active(st);
   const add = (entry, why, say) => {
@@ -246,7 +246,10 @@ export function reconcile(st, counted) {
       ? `${names} की बचत अभी लिखी नहीं है`
       : `${k === 1 ? "एक" : k} सदस्य की बचत शायद लिखी नहीं गई। इनकी बचत बाकी है: ${names}`);
   }
-  return { expected, diff, suspects: suspects.slice(0, 4) };
+  // the entries behind the hints, for marking in the passbook ("one of many" means all of them)
+  const shown = suspects.slice(0, 4);
+  const check_ids = [...new Set(shown.flatMap((s) => s.why === "one_of_many" ? sameIn.map((e) => e.id) : s.entry_id != null ? [s.entry_id] : []))];
+  return { expected, diff, suspects: shown, check_ids };
 }
 
 // ---------- live passbook ----------

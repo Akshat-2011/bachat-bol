@@ -151,3 +151,19 @@ test("removing a named member's entry when she didn't pay", () => {
   assert.match(said[5], /सावित्री की कोई बचत नहीं लिखी है, कुछ नहीं हटाया/);
   assert.equal(st.meeting.corrections.length, 1);
 });
+
+test("a short cash count names the entries to recheck, so the passbook can mark them", () => {
+  const { st } = meeting(DEMO.slice(0, 10)); // up to "everyone else paid 100"
+  const r = L.reconcile(st, 1590);           // 100 short
+  const hundreds = st.meeting.entries.filter((e) => !e.removed).filter((e) => e.amount === 100 && e.kind !== "loan");
+  assert.equal(hundreds.length, 8);
+  assert.deepEqual([...r.check_ids].sort(), hundreds.map((e) => e.id).sort());
+  assert.deepEqual(L.reconcile(st, L.totals(st).expected_cash).check_ids, []);
+});
+
+test("a slipped zero points at that one entry", () => {
+  const { st } = meeting(["मीटिंग शुरू", "गीता ने 50 ब्याज दिया"]);
+  const geeta = st.meeting.entries.at(-1);
+  const r = L.reconcile(st, L.totals(st).expected_cash + 450); // 500 was paid, 50 was written
+  assert.deepEqual(r.check_ids, [geeta.id]);
+});
