@@ -11,6 +11,7 @@ export function demoGroup() {
     meeting_no: 24,
     default_saving: 100,
     cash_in_box: 2350,
+    bank_balance: 6000, // the group's savings account; with the cash box, this is what it can lend
     members: [
       m("sunita", "Sunita", "सुनीता", 2300, 0, ["sunitha", "सुनिता"]),
       m("geeta", "Geeta", "गीता", 2300, 5000, ["gita", "गीता", "गिता"]),
@@ -20,8 +21,6 @@ export function demoGroup() {
       m("pushpa", "Pushpa", "पुष्पा", 2300, 3000, ["पुष्प"]),
       m("savitri", "Savitri", "सावित्री", 2300, 0, ["savitry", "सावित्री"]),
       m("anita", "Anita", "अनीता", 2100, 2000, ["aneeta", "अनिता"]),
-      m("rekha", "Rekha", "रेखा", 2300, 0),
-      m("mamta", "Mamta", "ममता", 2300, 0, ["mamata"]),
     ],
   };
 }

@@ -12,7 +12,7 @@ export function createMeeting(group, date = new Date().toISOString().slice(0, 10
   return {
     group: structuredClone(group),
     meeting: {
-      no: group.meeting_no, date, opening_cash: group.cash_in_box,
+      no: group.meeting_no, date, opening_cash: group.cash_in_box, bank_balance: group.bank_balance ?? 0,
       entries: [], absent: [], cash_counts: [], corrections: [], closed: false, next_id: 1,
     },
   };
@@ -28,7 +28,9 @@ export function totals(st) {
   for (const e of active(st)) t[e.kind] += e.amount;
   const inflow = t.saving + t.repayment + t.interest + t.fine;
   const outflow = t.loan + t.expense;
-  return { ...t, inflow, outflow, expected_cash: st.meeting.opening_cash + inflow - outflow };
+  const expected_cash = st.meeting.opening_cash + inflow - outflow;
+  // money the group could lend right now: the cash box plus the bank account
+  return { ...t, inflow, outflow, expected_cash, bank_balance: st.meeting.bank_balance ?? 0, available_to_lend: expected_cash + (st.meeting.bank_balance ?? 0) };
 }
 
 export function memberToday(st, id) {
@@ -85,7 +87,7 @@ function addEntry(st, { member_id, kind, amount }, heard, changed) {
     else tail = ` बाकी लोन ${rs(before.loan_outstanding - amount)}।`;
   }
   if (kind === "loan") {
-    tail = ` अब उनका कुल लोन ${rs(memberToday(st, member_id).loan_outstanding)}।`;
+    tail = ` अब उनका कुल लोन ${rs(memberToday(st, member_id).loan_outstanding)}। समूह के पास लोन के लिए अब ${rs(totals(st).available_to_lend)} बचे।`;
     if (amount > cashBefore) warn.push(`ध्यान दें, किताब के हिसाब से बॉक्स में सिर्फ़ ${rs(cashBefore)} होने चाहिए।`);
   }
   return `${describeEntry(st, e)}।${tail}${warn.length ? " " + warn.join(" ") : ""}`;
@@ -142,11 +144,16 @@ const handlers = {
   },
 
   undo(st, a, heard, changed) {
-    const entry = active(st).at(-1);
+    // with a member: "Anita ne bachat nahi di" removes her latest entry (of that kind); else the last entry
+    const entry = a.member_id
+      ? active(st).filter((e) => e.member_id === a.member_id && (!a.kind || e.kind === a.kind)).at(-1)
+      : active(st).at(-1);
+    if (!entry && a.member_id) return `${hiName(st, a.member_id)} की कोई ${a.kind ? KIND_HI[a.kind] : "एंट्री"} नहीं लिखी है, कुछ नहीं हटाया।`;
     if (!entry) return "हटाने के लिए कोई एंट्री नहीं है।";
     entry.removed = true;
     st.meeting.corrections.push({ entry_id: entry.id, before: { member_id: entry.member_id, kind: entry.kind, amount: entry.amount }, after: null, heard, at: new Date().toISOString() });
     changed.push(entry.id);
+    if (a.member_id) return `ठीक है, पैसा नहीं मिला। ${describeEntry(st, entry)} वाली एंट्री हटा दी।`;
     return `आख़िरी एंट्री हटा दी: ${describeEntry(st, entry)}।`;
   },
 
@@ -169,7 +176,7 @@ const handlers = {
     const left = presentWithoutSaving(st);
     let s = `अब तक ${rs(t.inflow)} आए${parts.length ? ", " + parts.join(", ") : ""}।`;
     if (t.outflow) s += ` ${rs(t.outflow)} गए।`;
-    s += ` बॉक्स में ${rs(t.expected_cash)} होने चाहिए।`;
+    s += ` बॉक्स में ${rs(t.expected_cash)} होने चाहिए। लोन के लिए कुल ${rs(t.available_to_lend)} उपलब्ध हैं।`;
     if (left.length && left.length <= 5) s += ` इनकी बचत अभी बाकी है: ${left.map((m) => hiName(st, m.id)).join(", ")}।`;
     else if (left.length) s += ` ${left.length} सदस्यों की बचत अभी बाकी है।`;
     return s;
@@ -185,7 +192,7 @@ const handlers = {
     s += `। बॉक्स में ${rs(t.expected_cash)} होने चाहिए।`;
     if (!counted) s += " नकद की गिनती नहीं हुई, यह कार्यवाही में लिखा है।";
     else if (counted.diff !== 0) s += ` गिनती में ${rs(Math.abs(counted.diff))} का अंतर था, यह कार्यवाही में लिखा है।`;
-    s += " हर सदस्य का हिसाब नीचे है। उनके नाम पर दबाकर उन्हें सुनाइए।";
+    s += " हर सदस्य का हिसाब पासबुक में है। नाम के पास का बटन दबाकर उन्हें सुनाइए।";
     return s;
   },
 
@@ -242,6 +249,24 @@ export function reconcile(st, counted) {
   return { expected, diff, suspects: suspects.slice(0, 4) };
 }
 
+// ---------- live passbook ----------
+// Each member's passbook line for today, in the columns of a paper SHG passbook (saving, total saving,
+// loan taken, installment, interest, fine, total paid, loan balance). It fills in as entries are spoken.
+// Corrections and removals are listed separately, so nothing changes on screen without a trace.
+const PAID_KINDS = ["saving", "repayment", "interest", "fine"];
+export function livePassbook(st) {
+  const lines = st.group.members.map((m) => {
+    const d = memberToday(st, m.id);
+    return { id: m.id, name_hi: hiName(st, m.id), ...d, paid_today: PAID_KINDS.reduce((a, k) => a + d[k], 0) };
+  });
+  const sum = (k) => lines.reduce((a, l) => a + l[k], 0);
+  const keys = ["saving", "savings_total", "loan", "repayment", "interest", "fine", "paid_today", "loan_outstanding"];
+  const total = Object.fromEntries(keys.map((k) => [k, sum(k)]));
+  const side = (x) => x && { name_hi: hiName(st, x.member_id), kind_hi: KIND_HI[x.kind], amount: x.amount };
+  const changes = st.meeting.corrections.map((c) => ({ before: side(c.before), after: side(c.after) }));
+  return { lines, total, changes };
+}
+
 // ---------- outputs after closing ----------
 export function passbookLines(st) {
   return st.group.members.map((m) => {
@@ -293,6 +318,8 @@ export function minutes(st) {
   L.push("नकद:");
   L.push(`  पिछली बैठक के बाद बॉक्स में: ₹${fmt(mt.opening_cash)}`);
   L.push(`  किताब के हिसाब से अब होना चाहिए: ₹${fmt(t.expected_cash)}`);
+  L.push(`  बैंक खाते में: ₹${fmt(t.bank_balance)}`);
+  L.push(`  लोन के लिए उपलब्ध (बॉक्स + बैंक): ₹${fmt(t.available_to_lend)}`);
   L.push(counted ? `  गिनती में मिला: ₹${fmt(counted.amount)} (अंतर: ${counted.diff === 0 ? "कोई नहीं" : "₹" + fmt(counted.diff)})` : "  नकद की गिनती नहीं हुई");
   if (mt.corrections.length) {
     L.push("");

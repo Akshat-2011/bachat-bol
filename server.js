@@ -58,7 +58,7 @@ Action types:
 - absent: member did not come ("Kamla nahi aayi").
 - bulk_saving: everyone present who hasn't saved yet paid the same saving ("baaki sabne 100 jama kiye").
 - correct_last: the speaker objects to the last entry ("nahi, 200 tha", "galat, wo kisht thi", "nahi, wo Seeta thi"). Put only what changes; the rest null. If a member is named, member_id is that member.
-- undo: remove the last entry ("hatao", "cancel").
+- undo: remove the last entry ("hatao", "cancel"), member_id and kind null. When the speaker says a named member did not actually pay ("Anita ne bachat nahi di", "Sunita ne 100 nahi diye"), use undo with that member_id, and kind if one is said (else null). Never record an entry for money that was not paid.
 - cash_count: the counted cash in the box ("box mein 4350 hai").
 - summary: asks for the running totals ("hisaab batao").
 - close: meeting is over ("meeting khatam"). start: meeting is starting.
@@ -114,6 +114,14 @@ async function readJson(req) {
 const server = http.createServer(async (req, res) => {
   try {
     if (req.method === "GET" && req.url === "/api/info") return send(res, 200, { engine: ENGINE });
+    // ?debug mode in the browser posts recogniser events here (event names and word counts only)
+    if (req.method === "POST" && req.url === "/api/debug") {
+      let line = "";
+      for await (const chunk of req) line += chunk;
+      console.log("[mic debug] " + line.slice(0, 300));
+      res.writeHead(204);
+      return res.end();
+    }
     if (req.method === "POST" && req.url === "/api/parse") {
       if (ENGINE !== "claude") return send(res, 409, { error: "Claude is not configured; parse in the browser." });
       const body = await readJson(req);
