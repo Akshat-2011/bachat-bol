@@ -5,7 +5,7 @@ import { parseUtterance } from "./parse.js";
 import * as L from "./ledger.js";
 
 const $ = (id) => document.getElementById(id);
-const STORE = "bachatbol.v1";
+const STORE = "bachatbol.v2"; // v2: demo group of 8 members
 
 const DEMO_LINES = [
   "मीटिंग शुरू",
@@ -13,13 +13,15 @@ const DEMO_LINES = [
   "सुनीता ने 100 रुपये बचत जमा की",
   "गीता ने 100 बचत, 500 किस्त और 50 ब्याज दिया",
   "नहीं, ब्याज 40 था",
-  "पुष्पा 100 बचत और 1000 किस्त",
+  "पुष्पा 100 बचत और 100 किस्त",
   "राधा को 2000 का लोन दिया",
+  "सुनीता ने 100 रुपये बचत जमा की",
+  "गलत है, हटाओ",
   "बाकी सबने 100-100 जमा किए",
   "हिसाब बताओ",
-  "बॉक्स में 1,890 हैं",
-  "नहीं, पुष्पा की किस्त 100 थी",
-  "बॉक्स में 1,890 हैं",
+  "बॉक्स में 1,590 हैं",
+  "अनीता ने बचत नहीं दी",
+  "बॉक्स में 1,590 हैं",
   "मीटिंग खत्म",
 ];
 
@@ -46,60 +48,165 @@ speechSynthesis.onvoiceschanged = loadVoices;
 
 const SELFTEST = location.hash === "#selftest"; // runs the demo lines without audio (used by automated checks)
 
+// Each read-back gets a number. Cancelling bumps it, so callbacks from an interrupted read-back
+// (Chrome fires onend or onerror for those) can't start the mic or speak leftover sentences.
+let speakGen = 0;
+function stopSpeaking() { speakGen++; speechSynthesis.cancel(); }
+
 function speak(text, onDone) {
   if (SELFTEST) return onDone?.();
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "hi-IN";
-  u.voice = voices.find((v) => v.lang.replace("_", "-") === "hi-IN") || voices.find((v) => v.lang.startsWith("hi")) || null;
-  u.rate = 0.95;
-  u.onend = () => onDone?.();
-  u.onerror = () => onDone?.();
-  speechSynthesis.speak(u);
+  stopSpeaking();
+  const gen = speakGen;
+  const voice = voices.find((v) => v.lang.replace("_", "-") === "hi-IN") || voices.find((v) => v.lang.startsWith("hi")) || null;
+  // one utterance per sentence: Chrome stops a single long utterance after about 15 seconds
+  const parts = text.split(/(?<=[।?!.])\s+/).filter((p) => p.trim());
+  dbg(`speak ${parts.length} part(s), voice=${voice ? voice.name + " (" + voice.lang + ")" : "none for hi (browser default)"}, voices=${voices.length}`);
+  let i = 0;
+  const next = () => {
+    if (gen !== speakGen) return; // a newer read-back or the mic took over
+    if (i >= parts.length) { dbg("speak done"); return onDone?.(); }
+    const u = new SpeechSynthesisUtterance(parts[i++]);
+    u.lang = "hi-IN";
+    u.voice = voice;
+    u.rate = 0.95;
+    u.onend = next;
+    u.onerror = (e) => {
+      dbg("speak error " + e.error);
+      if (e.error === "interrupted" || e.error === "canceled") return;
+      next(); // skip a sentence that failed, keep going
+    };
+    speechSynthesis.speak(u);
+  };
+  // Chrome can drop an utterance queued in the same tick as cancel()
+  setTimeout(next, 60);
 }
 
 // ---------- speech in ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null;
 
+// Open the page with ?debug to see what the recogniser does, on screen.
+// Lines carry event names and word counts, never the words themselves.
+const DEBUG = new URLSearchParams(location.search).has("debug");
+const dbgT0 = Date.now();
+const wc = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0);
+function dbg(msg) {
+  if (!DEBUG) return;
+  let el = $("debug-log");
+  if (!el) {
+    el = document.createElement("pre");
+    el.id = "debug-log";
+    el.style.cssText = "font-size:12px;white-space:pre-wrap;max-height:40vh;overflow:auto;border:1px solid currentColor;padding:8px;margin:12px 16px;";
+    document.querySelector("main").prepend(el);
+  }
+  const line = ((Date.now() - dbgT0) / 1000).toFixed(1) + "s " + msg;
+  el.textContent += line + "\n";
+  // also print it in the server's terminal (fails quietly with no server, e.g. GitHub Pages)
+  fetch("api/debug", { method: "POST", body: line }).catch(() => {});
+}
+dbg("loaded, SR=" + (SR ? SR.name : "none"));
+
+// How long to wait for silence before ending a turn. Bookkeepers pause to read the passbook,
+// so give them longer before the first word than between words.
+const WAIT_FIRST_MS = 8000;
+const WAIT_PAUSE_MS = 3000;
+
 function startListening() {
   if (busy || listening) return;
   if (!SR) { status("इस ब्राउज़र में आवाज़ नहीं चलती, Chrome खोलिए या नीचे लिखिए · Voice needs Chrome/Edge; type below"); return; }
-  speechSynthesis.cancel();
-  rec = new SR();
-  rec.lang = lang;
-  rec.interimResults = true;
-  rec.continuous = true;
-  let finalText = "", timer = null;
-  const stopSoon = () => { clearTimeout(timer); timer = setTimeout(() => rec?.stop(), 1800); };
-  rec.onresult = (e) => {
+  stopSpeaking();
+  const r = (rec = new SR());
+  r.lang = lang;
+  r.interimResults = true;
+  r.continuous = true;
+  let finalText = "";
+  // Chrome (especially hi-IN) can hold a whole sentence as interim text until the session ends,
+  // so interim words count as heard, and are kept if the session ends before they are finalised.
+  let interimText = "";
+  const heard = () => (finalText + interimText).trim();
+  let timer = null;
+  let errored = false;
+  // Set when the turn should really end (silence timeout, mic tapped, fatal error). If Chrome
+  // ends the session on its own before that, we restart it so the entry isn't cut off.
+  let finished = false;
+  let cancelled = false;
+  let startedAt = Date.now(), quickEnds = 0, wrappedUp = false;
+  const stopSoon = (ms = WAIT_PAUSE_MS) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      dbg("silence timer fired, words heard=" + wc(heard()));
+      finished = true;
+      r.stop();
+    }, ms);
+  };
+  r.finish = () => { finished = true; clearTimeout(timer); r.stop(); };          // mic tapped: use what was heard
+  r.cancel = () => { finished = cancelled = true; clearTimeout(timer); r.abort(); }; // demo chip tapped: drop it
+
+  r.onresult = (e) => {
+    dbg("result " + Array.from(e.results).slice(e.resultIndex).map((x) => (x.isFinal ? "final:" : "interim:") + wc(x[0].transcript) + "w").join(" / "));
     let interim = "";
     for (let i = e.resultIndex; i < e.results.length; i++) {
-      const r = e.results[i];
-      if (r.isFinal) finalText += r[0].transcript + " ";
-      else interim += r[0].transcript;
+      const x = e.results[i];
+      if (x.isFinal) finalText += x[0].transcript + " ";
+      else interim += x[0].transcript;
     }
-    $("interim").textContent = (finalText + interim).trim();
+    interimText = interim;
+    $("interim").textContent = heard();
     stopSoon();
   };
-  rec.onerror = (e) => {
+  r.onerror = (e) => {
+    dbg("error " + e.error);
+    // a pause after something was said isn't a failure; the silence timer decides
+    if (e.error === "no-speech" && heard()) return;
+    if (e.error === "aborted") return;
+    errored = true;
+    finished = true;
     if (e.error === "not-allowed") status("माइक की अनुमति नहीं है · Microphone blocked; allow it or type below");
     else if (e.error === "no-speech") status("कुछ सुनाई नहीं दिया · Didn't hear anything");
+    else if (e.error === "network") status("आवाज़ सेवा तक नहीं पहुँच पाए, Google Chrome खोलिए या नीचे लिखिए · Speech service unreachable (Chromium/Brave can't use it); use Google Chrome or Edge, or type below");
     else status("Voice error: " + e.error);
   };
-  rec.onend = () => {
+  r.onend = () => {
+    dbg("end finished=" + finished + " words heard=" + wc(heard()));
+    // keep any words Chrome never finalised before its session ended
+    if (interimText.trim()) { finalText += interimText + " "; interimText = ""; }
+    if (!finished) {
+      // A session that ends within a second of starting, without an error, means the browser can't
+      // keep one open (some Chromium builds). Restarting it in a tight loop pins the CPU, so pause
+      // between restarts and give up after a few quick ones.
+      quickEnds = Date.now() - startedAt < 1000 ? quickEnds + 1 : 0;
+      if (quickEnds < 3) {
+        dbg("restarting (quick ends=" + quickEnds + ")");
+        setTimeout(() => {
+          if (finished) return finishUp();
+          try { startedAt = Date.now(); r.start(); } catch (err) { dbg("restart failed: " + err.message); finished = true; finishUp(); }
+        }, 300);
+        return;
+      }
+      dbg("gave up restarting: sessions keep ending right away");
+      finished = true;
+    }
+    finishUp();
+  };
+  const finishUp = () => {
+    if (wrappedUp) return;
+    wrappedUp = true;
     clearTimeout(timer);
-    listening = false; rec = null;
+    listening = false;
+    if (rec === r) rec = null;
     $("mic").classList.remove("listening");
     $("interim").textContent = "";
-    const text = finalText.trim();
-    if (text) handle(text);
+    const text = heard();
+    if (text && !cancelled) handle(text);
+    else if (!errored && !cancelled && !busy) status("माइक दबाइए और बोलिए · Tap the mic and speak");
   };
-  rec.start();
+  ["start", "audiostart", "speechstart", "speechend", "audioend"].forEach((ev) => r.addEventListener(ev, () => dbg(ev)));
+  dbg("start listening lang=" + lang);
+  r.start();
   listening = true;
   $("mic").classList.add("listening");
   status("सुन रहे हैं… · Listening… (tap to stop)");
-  stopSoon();
+  stopSoon(WAIT_FIRST_MS);
 }
 
 // ---------- turning speech into actions ----------
@@ -161,6 +268,27 @@ function render() {
   $("c-in").textContent = "+₹" + fmt(t.inflow);
   $("c-out").textContent = "−₹" + fmt(t.outflow);
   $("c-exp").textContent = "₹" + fmt(t.expected_cash);
+  // money the group can lend: box + bank. Show how much it just moved, e.g. "−2,000" when a loan goes out.
+  $("c-avail").textContent = "₹" + fmt(t.available_to_lend);
+  $("c-avail-split").textContent = `बॉक्स ₹${fmt(t.expected_cash)} + बैंक ₹${fmt(t.bank_balance)} · box + bank`;
+  const delta = $("c-avail-delta");
+  if (prevAvail != null && prevAvail !== t.available_to_lend) {
+    const d = t.available_to_lend - prevAvail;
+    delta.textContent = (d < 0 ? "−" : "+") + fmt(Math.abs(d));
+    delta.className = "delta " + (d < 0 ? "down" : "up");
+    delta.hidden = false;
+    delta.style.animation = "none"; void delta.offsetWidth; delta.style.animation = ""; // replay the pulse
+  }
+  prevAvail = t.available_to_lend;
+  // the latest cash count, against what the books expected at that moment
+  const c = mt.cash_counts.at(-1);
+  $("c-count").hidden = !c;
+  if (c) {
+    const ok = c.diff === 0;
+    $("c-count").className = "count " + (ok ? "ok" : "off");
+    $("c-count").textContent = `${ok ? "✓" : "✗"} गिनती ₹${fmt(c.amount)}, किताब ₹${fmt(c.expected)} · ` +
+      (ok ? "मिलान हुआ · matches" : `₹${fmt(Math.abs(c.diff))} ${c.diff < 0 ? "कम · short" : "ज़्यादा · extra"}`);
+  }
 
   const mem = $("members");
   mem.innerHTML = "";
@@ -178,74 +306,94 @@ function render() {
     mem.appendChild(c);
   }
 
-  const list = $("entries");
-  list.innerHTML = "";
-  const corrected = new Map();
-  for (const c of mt.corrections) if (c.after) corrected.set(c.entry_id, c.before);
-  for (const e of [...mt.entries].reverse()) {
-    const li = document.createElement("li");
-    if (e.removed) li.classList.add("removed");
-    if (freshIds.has(e.id)) li.classList.add("fresh");
-    const who = document.createElement("span");
-    who.textContent = e.member_id ? `${L.hiName(st, e.member_id)} · ${L.KIND_HI[e.kind]}` : L.KIND_HI[e.kind];
-    if (corrected.has(e.id)) {
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = "सुधार · corrected";
-      who.appendChild(tag);
-    }
-    const amt = document.createElement("span");
-    amt.className = "amt " + (e.kind === "loan" || e.kind === "expense" ? "out" : "in");
-    const before = corrected.get(e.id);
-    if (before && before.amount !== e.amount) {
-      const was = document.createElement("span");
-      was.className = "was";
-      was.textContent = "₹" + fmt(before.amount);
-      amt.appendChild(was);
-    }
-    amt.append((e.kind === "loan" || e.kind === "expense" ? "−₹" : "+₹") + fmt(e.amount));
-    li.append(who, amt);
-    list.appendChild(li);
-  }
-  $("no-entries").hidden = mt.entries.length > 0;
+  renderPassbook();
 
   $("outputs").hidden = !mt.closed;
   if (mt.closed) renderOutputs();
 }
 
-function renderOutputs() {
-  const body = $("passbook");
+// ---------- live passbook ----------
+// One line per member, like the paper passbook. Numbers come from L.livePassbook(); this only lays them out.
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const PB_COLS = ["saving", "savings_total", "loan", "repayment", "interest", "loan_outstanding", "fine", "paid_today"];
+const PB_RUNNING = new Set(["savings_total", "loan_outstanding"]); // balances carried from earlier meetings
+let pbPrev = null; // last values shown, to highlight the cells that just changed
+let prevAvail = null; // last 'available to lend' shown, to show how much it moved
+function renderPassbook() {
+  const pb = L.livePassbook(st), mt = st.meeting;
+  const touched = new Set(mt.entries.filter((e) => freshIds.has(e.id)).map((e) => e.member_id));
+  const body = $("pb-rows");
   body.innerHTML = "";
-  for (const p of L.passbookLines(st)) {
-    const tr = document.createElement("tr");
-    const play = document.createElement("button");
-    play.className = "play";
-    play.setAttribute("aria-label", `Play ${p.name}'s balance`);
-    play.textContent = "▶";
-    play.addEventListener("click", () => speak(L.memberVoiceNote(st, p.id)));
-    const td0 = document.createElement("td");
-    td0.appendChild(play);
-    tr.appendChild(td0);
-    const cells = [p.name_hi + (p.present ? "" : " (अनुपस्थित)"), p.saving, p.repayment, p.interest, p.fine, p.loan, p.savings_total, p.loan_outstanding];
-    cells.forEach((v, i) => {
-      const td = document.createElement("td");
-      td.textContent = i === 0 ? v : v ? fmt(v) : "–";
-      if (i === 0 && !p.present) td.className = "absent";
+  let firstTouched = null;
+  for (const l of pb.lines) {
+    const tr = el("tr", l.present ? "" : "absent");
+    const name = el("th", "name");
+    name.scope = "row";
+    if (mt.closed) {
+      const play = el("button", "play", "▶");
+      play.type = "button";
+      play.setAttribute("aria-label", `${l.name_hi} का हिसाब सुनाइए · Play balance`);
+      play.addEventListener("click", () => speak(L.memberVoiceNote(st, l.id)));
+      name.appendChild(play);
+    }
+    name.append(l.name_hi);
+    if (!l.present) name.appendChild(el("span", "away", "अनुपस्थित · absent"));
+    tr.appendChild(name);
+    for (const k of PB_COLS) {
+      const v = l[k];
+      const td = el("td", k + (PB_RUNNING.has(k) ? " run" : "") + (v ? "" : " zero"), v ? fmt(v) : PB_RUNNING.has(k) ? "0" : "–");
+      if (pbPrev && pbPrev[l.id] && pbPrev[l.id][k] !== v) td.classList.add("bump");
       tr.appendChild(td);
-    });
+    }
+    if (touched.has(l.id)) { tr.classList.add("touched"); firstTouched ??= tr; }
     body.appendChild(tr);
   }
+  pbPrev = Object.fromEntries(pb.lines.map((l) => [l.id, l]));
+
+  const foot = $("pb-foot");
+  foot.innerHTML = "";
+  const tr = el("tr");
+  const lab = el("th", "name", "कुल · Total");
+  lab.scope = "row";
+  tr.appendChild(lab);
+  for (const k of PB_COLS) tr.appendChild(el("td", k + (PB_RUNNING.has(k) ? " run" : ""), fmt(pb.total[k])));
+  foot.appendChild(tr);
+
+  const ch = $("pb-changes");
+  ch.innerHTML = "";
+  if (pb.changes.length) {
+    ch.appendChild(el("h3", null, `सुधार · Changes (${pb.changes.length})`));
+    const ul = el("ul");
+    for (const c of pb.changes) {
+      const li = el("li");
+      li.append(`${c.before.name_hi}, ${c.before.kind_hi} `, el("s", null, "₹" + fmt(c.before.amount)), " → ");
+      if (c.after) {
+        const who = c.after.name_hi !== c.before.name_hi ? `${c.after.name_hi}, ` : "";
+        const kind = c.after.kind_hi !== c.before.kind_hi ? `${c.after.kind_hi} ` : "";
+        li.appendChild(el("b", "fix", `${who}${kind}₹${fmt(c.after.amount)}`));
+      } else li.appendChild(el("b", "cut", "हटाई गई · removed"));
+      ul.appendChild(li);
+    }
+    ch.appendChild(ul);
+  }
+
+  // bring the member who just changed into view inside the passbook, without moving the page
+  const box = $("pb-scroll");
+  if (firstTouched) box.scrollTop = Math.max(0, firstTouched.offsetTop - box.clientHeight / 2);
+}
+function renderOutputs() {
   $("minutes").textContent = L.minutes(st);
 }
 
 // ---------- wiring ----------
-$("mic").addEventListener("click", () => (listening ? rec?.stop() : startListening()));
+$("mic").addEventListener("click", () => (listening ? rec?.finish() : startListening()));
 $("typed").addEventListener("submit", (e) => {
   e.preventDefault();
   const v = $("typed-input").value.trim();
   if (!v || busy) return;
   $("typed-input").value = "";
-  speechSynthesis.cancel();
+  stopSpeaking();
+  rec?.cancel();
   handle(v);
 });
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
@@ -256,7 +404,7 @@ for (const line of DEMO_LINES) {
   const b = document.createElement("button");
   b.type = "button";
   b.textContent = line;
-  b.addEventListener("click", () => { if (!busy) { speechSynthesis.cancel(); rec?.abort?.(); handle(line); } });
+  b.addEventListener("click", () => { if (!busy) { stopSpeaking(); rec?.cancel(); handle(line); } });
   $("chips").appendChild(b);
 }
 $("copy-min").addEventListener("click", async (e) => {
