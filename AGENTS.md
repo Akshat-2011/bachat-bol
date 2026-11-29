@@ -14,7 +14,7 @@ public/              static web app (also deployed to GitHub Pages as-is)
   js/app.js          UI, speech in/out, persistence in localStorage
   js/parse.js        rule-based speech → actions parser
   js/ledger.js       all arithmetic, read-back text, reconciliation, passbook, minutes
-  js/group.js        the demo group (10 members, opening balances)
+  js/group.js        the demo group (8 members, opening balances)
 server.js            optional Node server: serves public/, plus POST /api/parse (Claude) and GET /api/info
 test/                node:test suites for the parser and the ledger
 pitch/               pitch deck source (deck.html) and PDF, demo-video script
