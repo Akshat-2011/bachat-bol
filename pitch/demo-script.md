@@ -25,12 +25,14 @@ Pause your English voiceover while the app is speaking; talk over the gaps, not 
 | 1:22–1:38 | **"पुष्पा 100 बचत और 100 किस्त"**, then **"राधा को 2000 का लोन दिया"** | "A new loan goes out. Watch 'available to lend' drop by 2,000." |
 | 1:38–1:55 | **"सुनीता ने 100 रुपये बचत जमा की"** (again), then **"गलत है, हटाओ"** | "Sunita's saving was said twice. The read-back catches it, and the duplicate is struck out." |
 | 1:55–2:05 | **"बाकी सबने 100-100 जमा किए"** | "'Everyone else paid 100', which is how meetings really sound. Four savings at once." |
-| 2:05–2:25 | **"बॉक्स में 1,590 हैं"**. Hold on the cash card while the app answers. | "She counts the box: 100 short. Every entry was read back correctly, so what went wrong? Someone announced a payment but didn't hand over the money. Only the cash count can catch that, and the app points at the 100-rupee entries." |
-| 2:25–2:37 | **"अनीता ने बचत नहीं दी"**, then **"बॉक्स में 1,590 हैं"** | "Anita hadn't paid. Her saving is removed, the removal is logged, and the books balance." |
+| 2:05–2:25 | **"बॉक्स में 1,590 हैं"**. Hold on the red "₹100 short" banner and the eight dashed cells in the passbook while the app answers. | "She counts the box: 100 short. Every entry was read back correctly, so what went wrong? Someone announced a payment but didn't hand over the money. Only the cash count can catch that, and the app marks the eight 100-rupee entries to check." |
+| 2:25–2:37 | **"अनीता ने बचत नहीं दी"**, then **"बॉक्स में 1,590 हैं"** | "Anita hadn't paid. Her saving is removed and logged; the old count is marked out of date, she counts again, and it matches." |
 | 2:37–2:50 | **"मीटिंग खत्म"**. Scroll to the passbook, tap ▶ next to Geeta, then show the minutes. | "At the end: passbook lines, each woman's balance as a voice note, and minutes with every correction. Paper stays the official record. The AI only hears; every rupee is counted by plain, tested code." |
 | 2:50–2:55 | End card (added when finishing) | — |
 
 "हिसाब बताओ" (the running totals) is also in the **Try saying** list. It is left out here to save time; use it only if you are well under 2:50.
+
+**Hinglish (optional, about 10 seconds, only if under time):** after "मीटिंग शुरू", tap **Hinglish** in the masthead to show that every line redraws in Latin script for an English-reading judge, then tap **Hindi** again before the next entry. Skip it if you are near 2:50.
 
 **If recognition mishears a line:** let the read-back show it (that is the product working), say "गलत है, हटाओ", and say it again or tap the phrase under **Try saying**. Use the buttons for at most one or two lines so the video still shows live voice.
 
