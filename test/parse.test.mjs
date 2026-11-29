@@ -39,9 +39,9 @@ test("several amounts and several people in one sentence", () => {
 
 test("meeting commands", () => {
   assert.deepEqual(parse("कमला नहीं आई"), [{ type: "absent", member_id: "kamla" }]);
-  assert.deepEqual(parse("Rekha absent hai"), [{ type: "absent", member_id: "rekha" }]);
+  assert.deepEqual(parse("Meena absent hai"), [{ type: "absent", member_id: "meena" }]);
   assert.deepEqual(parse("बाकी सबने 100-100 जमा किए"), [{ type: "bulk_saving", amount: 100 }]);
-  assert.deepEqual(parse("बॉक्स में 1,890 हैं"), [{ type: "cash_count", amount: 1890 }]);
+  assert.deepEqual(parse("बॉक्स में 1,690 हैं"), [{ type: "cash_count", amount: 1690 }]);
   assert.deepEqual(parse("हिसाब बताओ"), [{ type: "summary" }]);
   assert.deepEqual(parse("मीटिंग खत्म"), [{ type: "close" }]);
   assert.deepEqual(parse("लक्ष्मी समूह की मीटिंग शुरू"), [{ type: "start" }]);
@@ -60,4 +60,14 @@ test("unclear speech asks again instead of guessing", () => {
   assert.equal(parse("100 rupaye bachat")[0].reason, "no_member");
   assert.equal(parse("सुनीता ने बचत की")[0].reason, "no_amount");
   assert.equal(parse("aaj mausam accha hai")[0].reason, "not_understood");
+});
+
+test("a member who didn't pay removes her entry instead of recording one", () => {
+  assert.deepEqual(parse("अनीता ने बचत नहीं दी"), [{ type: "undo", member_id: "anita", kind: "saving" }]);
+  assert.deepEqual(parse("Sunita ne 100 nahi diye"), [{ type: "undo", member_id: "sunita", kind: null }]);
+  assert.deepEqual(parse("Pushpa ne kisht jama nahi ki"), [{ type: "undo", member_id: "pushpa", kind: "repayment" }]);
+  // still an absence, and still a correction
+  assert.deepEqual(parse("कमला नहीं आई"), [{ type: "absent", member_id: "kamla" }]);
+  assert.deepEqual(parse("नहीं, ब्याज 40 था", { member_id: "geeta", kind: "interest", amount: 50 }),
+    [{ type: "correct_last", member_id: null, kind: "interest", amount: 40 }]);
 });

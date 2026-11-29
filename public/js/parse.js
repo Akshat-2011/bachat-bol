@@ -7,7 +7,9 @@
 //   { type: "absent", member_id }
 //   { type: "bulk_saving", amount }                  everyone present who hasn't saved yet
 //   { type: "correct_last", member_id, kind, amount } any of the three may be null
-//   { type: "undo" }  { type: "cash_count", amount }  { type: "summary" }  { type: "close" }  { type: "start" }
+//   { type: "undo", member_id, kind }               both null: remove the last entry; with a member: her latest
+//                                                    entry (of that kind), when she didn't actually pay
+//   { type: "cash_count", amount }  { type: "summary" }  { type: "close" }  { type: "start" }
 //   { type: "unknown", reason }
 
 const DEV_DIGITS = "०१२३४५६७८९";
@@ -100,6 +102,9 @@ const CAME_WORDS = ["aayi", "aai", "ayi", "aaye", "aayin", "आई", "आयी"
 const ALL_WORDS = ["sab", "sabne", "sabhi", "sabhine", "सब", "सबने", "सभी", "सभीने", "everyone", "everybody", "all", "baaki", "baki", "बाकी", "बाक़ी", "rest"];
 const CASH_WORDS = ["cash", "कैश", "nakad", "naqad", "नकद", "नक़द", "box", "बॉक्स", "बक्से", "बक्सा", "ginti", "गिनती", "gine", "गिने", "counted", "count", "galla", "गल्ला", "peti", "पेटी"];
 const SUMMARY_WORDS = ["hisaab", "hisab", "हिसाब", "summary", "total", "कुल", "kul", "batao", "बताओ"];
+// "didn't pay": a negation right next to a paying verb ("bachat nahi di", "100 diye nahi")
+const NOT_WORDS = new Set(["nahi", "nahin", "नहीं", "नही", "not", "didn't", "didnt"]);
+const PAY_WORDS = ["di", "diya", "diye", "dia", "दी", "दिया", "दिए", "दिये", "jama", "जमा", "bhara", "bhare", "भरा", "भरे", "paid", "pay"];
 const UNDO_WORDS = ["hatao", "hata", "हटाओ", "हटा", "cancel", "delete", "remove", "mitao", "मिटाओ", "undo"];
 const MEETING = ["meeting", "मीटिंग", "baithak", "बैठक", "sabha", "सभा"];
 const START_WORDS = ["shuru", "शुरू", "start", "begin", "aarambh", "आरंभ"];
@@ -159,6 +164,18 @@ export function parseUtterance(text, members, { last = null } = {}) {
   // Undo the last entry
   if (anyIn(tokens, UNDO_WORDS) && !amounts.length) return [{ type: "undo" }];
 
+  // A named member didn't actually pay: "Anita ne bachat nahi di", "Sunita ne 100 nahi diye".
+  // Checked before corrections, which also start with "nahi". Removes her entry; never records one.
+  const absentSaid = names.length && (anyIn(tokens, ABSENT_WORDS) || (anyIn(tokens, CAME_WORDS) && anyIn(tokens, [...NEG])));
+  const didntPay = names.length && !absentSaid &&
+    tokens.some((t, i) => NOT_WORDS.has(t) && (PAY_WORDS.includes(tokens[i - 1]) || PAY_WORDS.includes(tokens[i + 1])));
+  if (didntPay) {
+    // "jama" is a paying verb here, so only a real kind word (bachat, kisht, byaj...) sets the kind
+    const kws = segmentKinds(tokens.filter((t) => t !== "jama" && t !== "जमा"));
+    const kind = kws.length ? kws.at(-1).kind : null;
+    return [...new Set(names.map((n) => n.id))].map((member_id) => ({ type: "undo", member_id, kind }));
+  }
+
   // Correction of the last entry: starts with a negation, or says "galat/wrong"
   const startsNeg = NEG.has(tokens[0]) || (tokens[0] === "ji" && NEG.has(tokens[1]));
   const saysWrong = anyIn(tokens, ["galat", "गलत", "ग़लत", "wrong"]);
@@ -176,7 +193,7 @@ export function parseUtterance(text, members, { last = null } = {}) {
 
   const actions = [];
 
-  // Absences: "Kamla nahi aayi", "Rekha absent hai"
+  // Absences: "Kamla nahi aayi", "Meena absent hai"
   if (absentHere) {
     for (const n of names) actions.push({ type: "absent", member_id: n.id });
     if (!amounts.length) return actions;

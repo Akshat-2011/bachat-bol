@@ -14,8 +14,9 @@ public/              static web app (also deployed to GitHub Pages as-is)
   js/app.js          UI, speech in/out, persistence in localStorage
   js/parse.js        rule-based speech → actions parser
   js/ledger.js       all arithmetic, read-back text, reconciliation, passbook, minutes
-  js/group.js        the demo group (10 members, opening balances)
+  js/group.js        the demo group (8 members, opening balances)
 server.js            optional Node server: serves public/, plus POST /api/parse (Claude) and GET /api/info
+Dockerfile, compose.yaml   `docker compose up` runs server.js on :3000, no .env needed
 test/                node:test suites for the parser and the ledger
 pitch/               pitch deck source (deck.html) and PDF, demo-video script
 .github/workflows/   GitHub Pages deploy of public/
@@ -27,6 +28,7 @@ pitch/               pitch deck source (deck.html) and PDF, demo-video script
 npm install
 npm start      # http://localhost:3000
 npm test       # must pass before every commit
+docker compose up --build   # same app in a container (the submission requires this to work)
 ```
 
 Open `http://localhost:3000/#selftest` to run the whole demo meeting in the browser with no audio. The page sets `data-selftest="done"` on `<body>` when it finishes, which makes it usable in headless checks.

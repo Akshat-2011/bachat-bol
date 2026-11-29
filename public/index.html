@@ -25,6 +25,12 @@
       <div><span class="k">आया <em>In</em></span><span id="c-in" class="v plus"></span></div>
       <div><span class="k">गया <em>Out</em></span><span id="c-out" class="v minus"></span></div>
       <div class="exp"><span class="k">बॉक्स में होना चाहिए <em>Expected</em></span><span id="c-exp" class="v"></span></div>
+      <div class="avail">
+        <span class="k">लोन के लिए उपलब्ध <em>Available to lend</em></span>
+        <span class="v"><span id="c-avail"></span><span id="c-avail-delta" class="delta" hidden></span></span>
+        <span id="c-avail-split" class="split"></span>
+      </div>
+      <p id="c-count" class="count" hidden></p>
     </section>
 
     <section class="talk">
@@ -47,33 +53,52 @@
       </details>
     </section>
 
-    <section class="card">
+    <aside class="passbook" aria-label="Live passbook">
+      <div class="pb-head">
+        <div>
+          <h2>पासबुक <em>Passbook</em></h2>
+          <p id="pb-sub" class="pb-sub">हर सदस्य की आज की लाइन · Each member's line for today</p>
+        </div>
+        <span class="pb-live" aria-hidden="true">लाइव · Live</span>
+      </div>
+      <div id="pb-scroll" class="pb-scroll">
+        <table class="pb">
+          <thead>
+            <tr class="grp">
+              <th rowspan="2" class="name">सदस्य <em>Member</em></th>
+              <th colspan="2">बचत <em>Savings</em></th>
+              <th colspan="4">लोन <em>Loan</em></th>
+              <th rowspan="2">जुर्माना <em>Fine</em></th>
+              <th rowspan="2" class="paid">आज कुल दिया <em>Paid today</em></th>
+            </tr>
+            <tr>
+              <th>आज <em>Today</em></th>
+              <th class="run">कुल <em>Total</em></th>
+              <th>लिया <em>Taken</em></th>
+              <th>किस्त <em>Installment</em></th>
+              <th>ब्याज <em>Interest</em></th>
+              <th class="run">बाकी <em>Balance</em></th>
+            </tr>
+          </thead>
+          <tbody id="pb-rows"></tbody>
+          <tfoot id="pb-foot"></tfoot>
+        </table>
+      </div>
+      <div id="pb-changes" class="pb-changes"></div>
+    </aside>
+
+    <section class="card members-card">
       <h2>सदस्य <em>Members</em></h2>
       <div id="members" class="members"></div>
     </section>
 
-    <section class="card">
-      <h2>आज की एंट्री <em>Today's entries</em></h2>
-      <ol id="entries" class="entries"></ol>
-      <p id="no-entries" class="muted">अभी कोई एंट्री नहीं · No entries yet</p>
-    </section>
 
     <section id="outputs" class="outputs" hidden>
-      <div class="card">
-        <h2>पासबुक <em>Passbook lines</em></h2>
-        <p class="muted">▶ दबाकर सदस्य को उनका हिसाब सुनाइए · Play each member her balance</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th></th><th>सदस्य</th><th>बचत</th><th>किस्त</th><th>ब्याज</th><th>जुर्माना</th><th>नया लोन</th><th>कुल बचत</th><th>बाकी लोन</th></tr></thead>
-            <tbody id="passbook"></tbody>
-          </table>
-        </div>
-      </div>
       <div class="card">
         <div class="row"><h2>कार्यवाही <em>Minutes</em></h2><span><button id="copy-min">Copy</button> <button id="print">Print</button></span></div>
         <pre id="minutes"></pre>
       </div>
-      <button id="next" class="primary">अगली बैठक शुरू करें · Start next meeting</button>
+      <button id="next" class="primary">अगली बैठक शुरू करें <small>Start next meeting</small></button>
     </section>
 
     <footer class="foot">
